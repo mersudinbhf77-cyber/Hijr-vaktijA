@@ -10,9 +10,12 @@ tražimo raspored granica koji najbolje odgovara dužini teksta svakog ajeta:
          + λ · Σ (odstupanje granice od očekivanog mjesta)²   (sprječava "klizanje")
          − μ · Σ log(dužina pauze)                         (duže pauze su vjerovatnije granice)
 """
+import functools
 import math
 import re
 import subprocess
+
+PARAMS = dict(lam_k=1.0, mu=0.3, beta=0.7)  # podešavanje poravnanja
 
 AR_LETTERS = re.compile(r"[ء-يٱ-ۓ]")
 
@@ -33,6 +36,7 @@ def duration(path):
     return float(out.strip())
 
 
+@functools.lru_cache(maxsize=64)
 def detect_silences(path, noise="-35dB", dmin=0.22):
     err = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(path), "-af", f"silencedetect=noise={noise}:d={dmin}",
                           "-f", "null", "-"], capture_output=True, text=True).stderr
@@ -44,7 +48,7 @@ def detect_silences(path, noise="-35dB", dmin=0.22):
             end = float(line.split("silence_end:")[1].split()[0])
             out.append((max(0.0, start), end))
             start = None
-    return out
+    return tuple(out)
 
 
 def align(path, weights):
@@ -88,11 +92,11 @@ def _dp(gaps, weights, expected, rate, t0, t1, span):
     m = len(gaps)
     times = [g[0] for g in gaps]
     INF = float("inf")
-    lam = 1.0 / max(60.0, span * 0.10) ** 2
-    mu = 0.3
+    lam = PARAMS['lam_k'] / max(60.0, span * 0.10) ** 2
+    mu = PARAMS['mu']
     window = max(45.0, span * 0.15)
 
-    beta = 0.7
+    beta = PARAMS['beta']
     wavg = sum(weights) / len(weights)
 
     def seg_cost(dur, w, skipped=0):

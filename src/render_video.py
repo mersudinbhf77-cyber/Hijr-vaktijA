@@ -98,7 +98,12 @@ def build_timeline(s, audio):
     elif cache.exists():
         times = json.loads(cache.read_text())
     else:
-        times = align(audio, segment_weights(n, segs))
+        w = segment_weights(n, segs)
+        from . import sync
+        # s pravim trajanjima ajeta (referenca) slobodnije biramo pauze; bez reference oslanjamo se na pauze
+        has_ref = w != [text_weight(x["arabic"]) for x in segs]
+        sync.PARAMS.update(dict(lam_k=0.0, mu=0.0, beta=0.1) if has_ref else dict(lam_k=1.0, mu=0.3, beta=0.7))
+        times = align(audio, w)
         cache.parent.mkdir(parents=True, exist_ok=True)
         cache.write_text(json.dumps(times))
     for x, (a, b) in zip(segs, times):
