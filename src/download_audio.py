@@ -61,7 +61,7 @@ def main():
             continue
         print(f"{n:3d}: {e['title']}  [{e['license']}]", flush=True)
         tmp = out / ("tmp_" + Path(e["url"]).name.split("%")[-1][-8:].replace("/", ""))
-        download(e["url"], tmp)
+        download(e.get("mp3_url", e["url"]), tmp)
         # sve u isti format: mp3 192 kbps, 44.1 kHz stereo (wav fajlovi su ogromni)
         subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(tmp), "-ar", "44100", "-ac", "2", "-b:a", "192k", str(dest)],
                        check=True)
