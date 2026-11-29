@@ -98,12 +98,32 @@ def build_timeline(s, audio):
     elif cache.exists():
         times = json.loads(cache.read_text())
     else:
-        times = align(audio, [text_weight(x["arabic"]) for x in segs])
+        times = align(audio, segment_weights(n, segs))
         cache.parent.mkdir(parents=True, exist_ok=True)
         cache.write_text(json.dumps(times))
     for x, (a, b) in zip(segs, times):
         x["start"], x["end"] = a, b
     return segs
+
+
+def segment_weights(n, segs):
+    """
+    Očekivano trajanje svakog segmenta. Najbolje: stvarna trajanja ajeta istog učača
+    (data/timings_ref/mp3quran_ayyub_SSS.json, s mp3quran.net). Inače: procjena iz broja slova.
+    """
+    lw = [text_weight(x["arabic"]) for x in segs]
+    ref = ROOT / "data" / "timings_ref" / f"mp3quran_ayyub_{n:03d}.json"
+    if CFG.get("audio_source", "ayyoub") != "ayyoub" or not ref.exists() or n == 1:
+        return lw
+    rd = {a: e - b for a, b, e in json.loads(ref.read_text())}
+    ay = [(i, x) for i, x in enumerate(segs) if x["kind"] == "ayah"]
+    if len(rd) != len(ay):
+        return lw
+    k = sum(lw[i] for i, _ in ay) / sum(rd.values())
+    w = list(lw)
+    for i, x in ay:
+        w[i] = rd[x["ayah"]] * k
+    return w
 
 
 # ------------------------------------------------------------------ pozadina
