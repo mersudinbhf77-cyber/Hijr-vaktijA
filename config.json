@@ -1,15 +1,22 @@
 {
   "channel_name": "Nur Qur'an",
-  "audio_source": "atcovi",
+  "audio_source": "ayyoub",
   "reciter": "alafasy",
-  "display_translations": ["en.pickthall"],
-  "subtitle_translations": ["en.pickthall"],
+  "display_translations": [
+    "en.pickthall"
+  ],
+  "subtitle_translations": [
+    "en.pickthall"
+  ],
   "title_card_language": "en",
   "title_card_seconds": 5,
   "gap_between_ayahs": 0.35,
   "monetized": false,
   "no_animals": false,
-  "permissions": {"recitation": ""},
-  "own_reciter_name": "Atcovi",
-  "_napomena": "audio_source: atcovi = besplatni CC0 / CC BY-SA snimci svih 114 sura (python -m src.download_audio), dozvoljena monetizacija; zasluge se automatski upisuju u opis. Postavite audio_source na \"\" da koristite poznate učače (reciter) – tada BEZ monetizacije. Vidi docs/PRAVA_I_PRAVILA.md"
+  "permissions": {
+    "recitation": ""
+  },
+  "own_reciter_name": "",
+  "_napomena": "audio_source: 'ayyoub' (Sheikh Muhammad Ayyoub, KFGQPC – iz vašeg Drive ZIP-a) ili 'atcovi' (CC0/CC BY-SA, Wikimedia). Zasluge i zahvala se automatski upisuju u video i opis. Vidi docs/PLAN.md",
+  "x264_preset": "veryfast"
 }

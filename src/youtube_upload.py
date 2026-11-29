@@ -66,7 +66,8 @@ def upload(yt, n, privacy, publish_at=None):
     from googleapiclient.http import MediaFileUpload
     meta = json.loads((ROOT / "output" / "youtube" / "surahs" / f"{n:03d}.json").read_text(encoding="utf-8"))
     vdir = next((ROOT / "output" / "videos").glob(f"{n:03d}_*"))
-    status = dict(privacyStatus=privacy, selfDeclaredMadeForKids=False, containsSyntheticMedia=False)
+    status = dict(privacyStatus=privacy, selfDeclaredMadeForKids=False, containsSyntheticMedia=False,
+                  license=meta.get("license", "youtube"))
     if publish_at:
         status.update(privacyStatus="private", publishAt=publish_at)
     body = dict(snippet=dict(title=meta["title"], description=meta["description"], tags=meta["tags"],

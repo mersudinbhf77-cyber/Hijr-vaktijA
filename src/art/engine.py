@@ -710,7 +710,8 @@ class Canvas:
         return pts
 
     # ---------- završni sloj ----------
-    def finish(self, glow=0.9, vignette=0.55, grain=6):
+    def finish(self, glow=0.9, vignette=0.55, grain=6, hires=False):
+        """hires=True vraća sliku u punoj (supersampled) rezoluciji, npr. 3840x2160 za pokrete kamere"""
         g = self.line.filter(ImageFilter.GaussianBlur(14 * self.S))
         g2 = self.line.filter(ImageFilter.GaussianBlur(4 * self.S))
         img = self.base.convert("RGBA")
@@ -722,10 +723,12 @@ class Canvas:
             rgb = rgb + arr[..., :3] * a * k  # aditivni sjaj
         img = Image.fromarray(rgb.clip(0, 255).astype(np.uint8), "RGB").convert("RGBA")
         img = Image.alpha_composite(img, self.line).convert("RGB")
-        img = img.resize((self.W, self.H), Image.LANCZOS)
+        if not hires:
+            img = img.resize((self.W, self.H), Image.LANCZOS)
+        OW, OH = img.size
         arr = np.asarray(img, float)
-        yy, xx = np.mgrid[0:self.H, 0:self.W]
-        d = np.sqrt(((xx - self.W / 2) / (self.W / 2)) ** 2 + ((yy - self.H / 2) / (self.H / 2)) ** 2)
+        yy, xx = np.mgrid[0:OH, 0:OW]
+        d = np.sqrt(((xx - OW / 2) / (OW / 2)) ** 2 + ((yy - OH / 2) / (OH / 2)) ** 2)
         arr *= (1 - vignette * np.clip(d - 0.55, 0, 1) ** 1.5)[..., None]
         if grain:
             arr += self.np_rng.normal(0, grain, arr.shape[:2])[..., None]

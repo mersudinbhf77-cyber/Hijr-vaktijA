@@ -9,20 +9,19 @@ Sve je na **engleskom**: naslov, opis, prijevod na ekranu (Pickthall) i titlovi.
 - Skripta dodaje i **naslove na njemačkom, turskom i arapskom**: YouTube ih sam pokazuje
   gledaocima čiji je uređaj na tom jeziku. To su vaši tekstovi, pa nema problema s pravima.
 
-## Učači
+## Učač
 
-U `src/reciters.py` ih je 20, sa nazivima foldera na everyayah.com. Za izbor:
+**Glavni:** šejh **Muhammad Ayyub** (rahimehullah), imam Poslanikove džamije, poznat po mehkom i
+dirljivom učenju. Snimak je izdanje Kompleksa kralja Fahda (KFGQPC), iz vašeg Drive foldera.
+**Rezerva:** Atcovi (Wikimedia Commons, CC0 / CC BY-SA). Prebacivanje: `config.json` → `audio_source`.
 
-- **Najslušaniji** (za rast pretragom): Mishary Alafasy, Abdurrahman as-Sudais, Maher al-Muaiqly,
-  Abdul Basit, Mahmoud al-Husary, Saad al-Ghamdi.
-- **Najemotivniji** (za posebnu plejlistu): Muhammad Siddiq al-Minshawi (mujawwad), Abdul Basit
-  (mujawwad), Yasser ad-Dossari, Nasser al-Qatami, Muhammad Ayyub, Ali Jaber, Hani ar-Rifai,
-  Muhammad Jibreel.
-
-Ovi poznati učači su za nemonetizovanu upotrebu. Za monetizaciju koristite CC0 snimke ili
-vlastitog učača (`PRAVA_I_PRAVILA.md`, tačka 2).
+Za seriju „najemotivnija učenja“ s drugim poznatim učačima (Minshawi, Abdul Basit…) treba
+pisana dozvola. Bez nje takve videe ne monetizujte.
 
 ## Plan objave
+
+Detaljan kalendar je u `docs/KALENDAR.md`, a postupak u `docs/PLAN.md`.
+
 
 - **Jedna sura dnevno**, uvijek u isto vrijeme (npr. 18:00 po srednjoevropskom vremenu, poslije
   posla u Evropi). Kroz 114 dana imate cijeli Kur'an.

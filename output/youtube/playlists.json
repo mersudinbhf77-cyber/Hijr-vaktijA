@@ -1,6 +1,7 @@
 [
  {
-  "title": "Complete Qur'an – All 114 Surahs | Murattal | English Translation",
+  "key": "complete",
+  "title": "Complete Qur'an – All 114 Surahs | Muhammad Ayyoub | English Translation",
   "surahs": [
    1,
    2,
@@ -119,7 +120,8 @@
   ]
  },
  {
-  "title": "Juz 'Amma (Surah 78–114) | Short Surahs for Memorization",
+  "key": "juz_amma",
+  "title": "Juz 'Amma (Surah 78–114) | Short Surahs with English Translation",
   "surahs": [
    78,
    79,
@@ -161,13 +163,15 @@
   ]
  },
  {
+  "key": "friday",
   "title": "Friday – Surah Al-Kahf",
   "surahs": [
    18
   ]
  },
  {
-  "title": "Night Surahs – Al-Mulk, As-Sajda, Al-Waqi'a, Ya-Sin",
+  "key": "night",
+  "title": "Before Sleep – Al-Mulk, As-Sajda, Al-Waqi'a, Ya-Sin",
   "surahs": [
    67,
    32,
@@ -176,7 +180,8 @@
   ]
  },
  {
-  "title": "Protection – Al-Fatiha, Ayat al-Kursi (Al-Baqara), Al-Ikhlas, Al-Falaq, An-Nas",
+  "key": "protection",
+  "title": "Protection – Al-Fatiha, Al-Baqarah, Al-Ikhlas, Al-Falaq, An-Nas",
   "surahs": [
    1,
    2,
@@ -186,6 +191,7 @@
   ]
  },
  {
+  "key": "prophets",
   "title": "Stories of the Prophets in the Qur'an",
   "surahs": [
    10,
@@ -203,8 +209,8 @@
   ]
  },
  {
-  "title": "Most Emotional Qur'an Recitations",
-  "surahs": [],
-  "note": "ista sura s različitim učačima (minshawi_m, abdulbasit_m, dossari, qatami...) – vidi reciters.MOST_EMOTIONAL"
+  "key": "shorts",
+  "title": "Qur'an Shorts – Verses that Touch the Heart",
+  "surahs": []
  }
 ]

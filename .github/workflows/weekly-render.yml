@@ -1,0 +1,79 @@
+# Svake subote ujutro automatski napravi videe i Shortse za narednu sedmicu (pon–ned) po kalendaru
+# (data/schedule.json), objavi ih kao GitHub Release "day-YYYY-MM-DD" i otvori issue -> dobijete obavijest.
+# Ručno pokretanje: Actions -> Weekly render -> Run workflow (npr. start 2026-12-07).
+name: Weekly render
+
+on:
+  schedule:
+    - cron: "0 2 * * 6"        # subota 02:00 UTC (03:00 kod nas)
+  workflow_dispatch:
+    inputs:
+      start:
+        description: "Prvi dan (YYYY-MM-DD). Prazno = naredni ponedjeljak"
+        required: false
+        default: ""
+      days:
+        description: "Broj dana"
+        required: false
+        default: "7"
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      dates: ${{ steps.d.outputs.dates }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: d
+        run: python3 .github/scripts/week_dates.py "${{ inputs.start }}" "${{ inputs.days }}" >> "$GITHUB_OUTPUT"
+
+  render:
+    needs: plan
+    if: needs.plan.outputs.dates != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        date: ${{ fromJson(needs.plan.outputs.dates) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalacija (ffmpeg, arapsko pismo)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg libraqm0
+          pip install -q pillow numpy remotezip
+          python -c "from PIL import features; assert features.check('raqm'), 'Nema raqm (arapsko pismo)'"
+      - name: Render dana ${{ matrix.date }}
+        run: python -m src.daily --date ${{ matrix.date }}
+      - name: Objava kao GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          D=${{ matrix.date }}; DIR=output/day/$D
+          FILES=""
+          for f in video.mp4 thumbnail.jpg subs_en.srt short.mp4 short_cover.jpg; do
+            [ -f "$DIR/$f" ] && FILES="$FILES $DIR/$f"
+          done
+          gh release delete "day-$D" -y --cleanup-tag 2>/dev/null || true
+          gh release create "day-$D" --prerelease --title "$(head -1 $DIR/UPLOAD.md | sed 's/^# //')" \
+            --notes-file "$DIR/UPLOAD.md" $FILES
+
+  notify:
+    needs: [plan, render]
+    if: always() && needs.plan.outputs.dates != '[]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          REPO_OWNER: ${{ github.repository_owner }}
+        run: python3 .github/scripts/notify.py '${{ needs.plan.outputs.dates }}' '${{ needs.render.result }}'

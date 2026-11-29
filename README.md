@@ -12,6 +12,9 @@ Ovo je sistem koji za svaku od 114 sura pravi:
 Svih 114 thumbnaila je već generisano u `output/art/`.
 
 ## Dokumenti (pročitajte prije objave)
+- [`docs/PLAN.md`](docs/PLAN.md): **počnite ovdje**. Šta prvo uraditi, sedmični posao, automatika,
+  pravila za monetizaciju, savjeti
+- [`docs/KALENDAR.md`](docs/KALENDAR.md): kalendar objava za 114 dana (sura 17:00, Short 20:00)
 - [`docs/PRAVA_I_PRAVILA.md`](docs/PRAVA_I_PRAVILA.md): autorska prava, Content ID, pravila
   monetizacije, adab
 - [`docs/STRATEGIJA.md`](docs/STRATEGIJA.md): koji jezik, koji učači, plan objave
@@ -19,7 +22,7 @@ Svih 114 thumbnaila je već generisano u `output/art/`.
 ## Instalacija (na vašem računaru)
 ```bash
 # potrebno: Python 3.10+, ffmpeg
-pip install pillow numpy
+pip install pillow numpy remotezip
 # za upload preko API-ja (opcionalno):
 pip install google-api-python-client google-auth-oauthlib
 ```
@@ -29,8 +32,11 @@ pip install google-api-python-client google-auth-oauthlib
 python -m src.render_art                 # grafike + thumbnaili za svih 114 sura -> output/art/
 python -m src.render_art 18 --preview    # brzi pregled jedne sure
 
-python -m src.download_audio             # besplatni snimci svih 114 sura (CC0 / CC BY-SA, smije se monetizovati)
-python -m src.render_video 18            # video za Kehf (s tim besplatnim audiom)
+python -m src.daily --week 2026-12-07    # SVE za 7 dana: video + Short + upute za upload -> output/day/
+python -m src.render_video 18            # samo video za Kehf (učač iz config.json, audio se sam preuzme)
+python -m src.render_video 18 --preview 60   # brza provjera prvih 60 s
+python -m src.shorts list                # spisak Shortsa; render: python -m src.shorts render 2-255
+python -m src.plan                       # kalendar objava (+ .ics za Google Calendar)
 python -m src.render_video 1 --reciter minshawi_m
 python -m src.render_video 1 --own-audio snimci/   # vlastiti snimci po ajetu: 001001.mp3, 001002.mp3 ...
 python -m src.render_video 18 --surah-audio cc0/   # besplatni CC0 snimci cijele sure: 001.mp3 ... 114.mp3

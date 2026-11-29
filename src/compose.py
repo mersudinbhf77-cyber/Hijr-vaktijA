@@ -48,11 +48,12 @@ def ctx_for(s, no_animals=False):
     )
 
 
-def render_hero(s, width=1920, height=1080, ss=2, no_animals=False):
-    c = Canvas(s["palette"], width, height, ss, seed=s["number"] * 7919)
-    SCENES[s["scene"]](c, ctx_for(s, no_animals))
+def render_hero(s, width=1920, height=1080, ss=2, no_animals=False, scene=None, palette=None, hires=False, seed=0):
+    """scene/palette: druga scena za dijelove duge sure; hires=True -> 3840x2160 za pokrete kamere"""
+    c = Canvas(palette or s["palette"], width, height, ss, seed=s["number"] * 7919 + seed)
+    SCENES[scene or s["scene"]](c, ctx_for(s, no_animals))
     c.girih(0.09)
-    return c.finish()
+    return c.finish(hires=hires, grain=0 if hires else 6)
 
 
 # ---------------------------------------------------------------- tekst
@@ -150,6 +151,7 @@ def video_background(hero):
     return _darken(hero, 0.42, blur=2)
 
 
+PANEL_ALPHA = 150             # tamni panel iza teksta (čitljivost)
 AR_MAX, AR_MIN = 84, 54        # veličina arapskog fonta
 TR_MAX, TR_MIN = 38, 28        # veličina prijevoda
 
@@ -199,7 +201,7 @@ def _split_words(text, parts):
     return out
 
 
-def ayah_frames(s, bg, ayah_no, arabic, translations):
+def ayah_frames(s, bg, ayah_no, arabic, translations, rgba=False):
     """
     Vraća listu (slika, udio_trajanja). Dugi ajeti (npr. 2:282) se dijele na više kadrova,
     a trajanje audija se raspoređuje proporcionalno dužini arapskog teksta.
@@ -223,8 +225,11 @@ def ayah_frames(s, bg, ayah_no, arabic, translations):
     total = sum(len(a) for a in ar_parts) or 1
     out = []
     for i, lay in enumerate(layouts):
-        label = f"{ayah_no}" if parts == 1 else f"{ayah_no} · {i + 1}/{parts}"
-        out.append((_draw_ayah(s, bg, label, lay), len(ar_parts[i]) / total))
+        if ayah_no in ("", None):
+            label = ""
+        else:
+            label = f"{ayah_no}" if parts == 1 else f"{ayah_no} · {i + 1}/{parts}"
+        out.append((_draw_ayah(s, bg, label, lay, rgba), len(ar_parts[i]) / total))
     return out
 
 
@@ -232,7 +237,7 @@ def render_ayah_frame(s, bg, ayah_no, arabic, translations):
     return ayah_frames(s, bg, ayah_no, arabic, translations)[0][0]
 
 
-def _draw_ayah(s, bg, label, lay):
+def _draw_ayah(s, bg, label, lay, rgba=False):
     fa, lines, lh, blocks = lay
     W, H = bg.size
     img = bg.convert("RGBA")
@@ -246,8 +251,8 @@ def _draw_ayah(s, bg, label, lay):
     total = block + 40 + tr_h
     y = (H - total) / 2 + 6
     panel = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    ImageDraw.Draw(panel).rounded_rectangle([W * 0.05, y - 36, W * 0.95, y + total + 24], radius=36, fill=(0, 0, 0, 95))
-    img.alpha_composite(panel.filter(ImageFilter.GaussianBlur(6)))
+    ImageDraw.Draw(panel).rounded_rectangle([W * 0.05, y - 36, W * 0.95, y + total + 24], radius=36, fill=(0, 0, 0, PANEL_ALPHA))
+    img.alpha_composite(panel.filter(ImageFilter.GaussianBlur(14)))
     for i, line in enumerate(lines):
         _shadow_text(img, (W / 2, y + i * lh + lh / 2), line, fa, (255, 255, 255, 255), direction="rtl", shadow=6)
     y += block + 30
@@ -260,10 +265,12 @@ def _draw_ayah(s, bg, label, lay):
             d.text((W / 2, y + ft.size * 0.7), line, font=ft, fill=col, anchor="mm")
             y += int(ft.size * 1.42)
         y += 24
+    if not label:
+        return img if rgba else img.convert("RGB")
     cx, cy = W / 2, H - 52
     f = font("sans_bold", 24)
     tw = d.textlength(label, font=f)
     r = max(28, tw / 2 + 16)
     d.rounded_rectangle([cx - r, cy - 24, cx + r, cy + 24], radius=24, outline=(*acc, 255), width=3)
     d.text((cx, cy), label, font=f, fill=(*acc, 255), anchor="mm")
-    return img.convert("RGB")
+    return img if rgba else img.convert("RGB")

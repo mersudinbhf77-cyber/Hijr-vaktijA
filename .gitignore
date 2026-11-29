@@ -10,3 +10,6 @@ token.json
 *.mp3
 *.mp4
 *.m4a
+output/day/
+output/shorts/
+data/audio/

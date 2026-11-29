@@ -1,0 +1,1915 @@
+[
+ {
+  "date": "2026-12-07",
+  "weekday": "Monday",
+  "surah": 1,
+  "name": "Al-Fatihah",
+  "meaning": "The Opening",
+  "minutes": 1,
+  "publish_utc": "16:00",
+  "notes": [],
+  "short": {
+   "key": "1-1-7",
+   "surah": 1,
+   "hook": "The prayer we repeat 17 times a day",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2026-12-08",
+  "weekday": "Tuesday",
+  "surah": 36,
+  "name": "Ya-Sin",
+  "meaning": "Ya-Sin",
+  "minutes": 18,
+  "publish_utc": "16:00",
+  "notes": [],
+  "short": {
+   "key": "36-78-83",
+   "surah": 36,
+   "hook": "\"Be!\" – and it is",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2026-12-09",
+  "weekday": "Wednesday",
+  "surah": 67,
+  "name": "Al-Mulk",
+  "meaning": "The Sovereignty",
+  "minutes": 7,
+  "publish_utc": "16:00",
+  "notes": [],
+  "short": {
+   "key": "67-1-4",
+   "surah": 67,
+   "hook": "Look again – do you see any flaw?",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2026-12-10",
+  "weekday": "Thursday",
+  "surah": 18,
+  "name": "Al-Kahf",
+  "meaning": "The Cave",
+  "minutes": 33,
+  "publish_utc": "16:00",
+  "notes": [],
+  "short": {
+   "key": "18-109-110",
+   "surah": 18,
+   "hook": "If the sea were ink for the words of my Lord",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2026-12-11",
+  "weekday": "Friday",
+  "surah": 55,
+  "name": "Ar-Rahman",
+  "meaning": "The Most Merciful",
+  "minutes": 13,
+  "publish_utc": "16:00",
+  "notes": [
+   "petak: podsjetnik za El-Kehf (community post)"
+  ],
+  "short": {
+   "key": "55-1-13",
+   "surah": 55,
+   "hook": "Which of the favours of your Lord will you deny?",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2026-12-12",
+  "weekday": "Saturday",
+  "surah": 16,
+  "name": "An-Nahl",
+  "meaning": "The Bee",
+  "minutes": 51,
+  "publish_utc": "16:00",
+  "notes": [],
+  "short": {
+   "key": "55-26-27",
+   "surah": 55,
+   "hook": "Everyone on earth will perish – except His Face",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2026-12-13",
+  "weekday": "Sunday",
+  "surah": 11,
+  "name": "Hud",
+  "meaning": "Hud",
+  "minutes": 48,
+  "publish_utc": "16:00",
+  "notes": [],
+  "short": {
+   "key": "16-1-128",
+   "surah": 16,
+   "hook": "Surah An-Nahl – The Bee",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2026-12-14",
+  "weekday": "Monday",
+  "surah": 112,
+  "name": "Al-Ikhlas",
+  "meaning": "Sincerity",
+  "minutes": 0,
+  "publish_utc": "16:00",
+  "notes": [],
+  "short": {
+   "key": "112-1-4",
+   "surah": 112,
+   "hook": "Equal to one third of the Qur'an",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2026-12-15",
+  "weekday": "Tuesday",
+  "surah": 113,
+  "name": "Al-Falaq",
+  "meaning": "The Daybreak",
+  "minutes": 1,
+  "publish_utc": "16:00",
+  "notes": [],
+  "short": {
+   "key": "113-1-5",
+   "surah": 113,
+   "hook": "Protection from every evil",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2026-12-16",
+  "weekday": "Wednesday",
+  "surah": 114,
+  "name": "An-Nas",
+  "meaning": "Mankind",
+  "minutes": 1,
+  "publish_utc": "16:00",
+  "notes": [],
+  "short": {
+   "key": "114-1-6",
+   "surah": 114,
+   "hook": "Refuge from the whisperer",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2026-12-17",
+  "weekday": "Thursday",
+  "surah": 56,
+  "name": "Al-Waqi'ah",
+  "meaning": "The Inevitable",
+  "minutes": 13,
+  "publish_utc": "16:00",
+  "notes": [],
+  "short": {
+   "key": "11-1-123",
+   "surah": 11,
+   "hook": "Surah Hud – Hud",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2026-12-18",
+  "weekday": "Friday",
+  "surah": 19,
+  "name": "Maryam",
+  "meaning": "Mary",
+  "minutes": 20,
+  "publish_utc": "16:00",
+  "notes": [
+   "petak: podsjetnik za El-Kehf (community post)"
+  ],
+  "short": {
+   "key": "56-1-96",
+   "surah": 56,
+   "hook": "Surah Al-Waqi'ah – The Inevitable",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2026-12-19",
+  "weekday": "Saturday",
+  "surah": 9,
+  "name": "At-Tawbah",
+  "meaning": "The Repentance",
+  "minutes": 63,
+  "publish_utc": "16:00",
+  "notes": [],
+  "short": {
+   "key": "19-1-98",
+   "surah": 19,
+   "hook": "Surah Maryam – Mary",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2026-12-20",
+  "weekday": "Sunday",
+  "surah": 7,
+  "name": "Al-A'raf",
+  "meaning": "The Heights",
+  "minutes": 85,
+  "publish_utc": "16:00",
+  "notes": [],
+  "short": {
+   "key": "9-1-129",
+   "surah": 9,
+   "hook": "Surah At-Tawbah – The Repentance",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2026-12-21",
+  "weekday": "Monday",
+  "surah": 12,
+  "name": "Yusuf",
+  "meaning": "Joseph",
+  "minutes": 45,
+  "publish_utc": "16:00",
+  "notes": [],
+  "short": {
+   "key": "7-1-206",
+   "surah": 7,
+   "hook": "Surah Al-A'raf – The Heights",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2026-12-22",
+  "weekday": "Tuesday",
+  "surah": 32,
+  "name": "As-Sajdah",
+  "meaning": "The Prostration",
+  "minutes": 11,
+  "publish_utc": "16:00",
+  "notes": [],
+  "short": {
+   "key": "12-1-111",
+   "surah": 12,
+   "hook": "Surah Yusuf – Joseph",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2026-12-23",
+  "weekday": "Wednesday",
+  "surah": 78,
+  "name": "An-Naba",
+  "meaning": "The Tidings",
+  "minutes": 5,
+  "publish_utc": "16:00",
+  "notes": [],
+  "short": {
+   "key": "32-1-30",
+   "surah": 32,
+   "hook": "Surah As-Sajdah – The Prostration",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2026-12-24",
+  "weekday": "Thursday",
+  "surah": 93,
+  "name": "Ad-Duhaa",
+  "meaning": "The Morning Hours",
+  "minutes": 1,
+  "publish_utc": "16:00",
+  "notes": [],
+  "short": {
+   "key": "93-1-11",
+   "surah": 93,
+   "hook": "Your Lord has not forsaken you",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2026-12-25",
+  "weekday": "Friday",
+  "surah": 94,
+  "name": "Ash-Sharh",
+  "meaning": "The Expansion",
+  "minutes": 1,
+  "publish_utc": "16:00",
+  "notes": [
+   "petak: podsjetnik za El-Kehf (community post)"
+  ],
+  "short": {
+   "key": "94-1-8",
+   "surah": 94,
+   "hook": "With hardship comes ease",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2026-12-26",
+  "weekday": "Saturday",
+  "surah": 6,
+  "name": "Al-An'am",
+  "meaning": "The Cattle",
+  "minutes": 81,
+  "publish_utc": "16:00",
+  "notes": [],
+  "short": {
+   "key": "78-1-40",
+   "surah": 78,
+   "hook": "Surah An-Naba – The Tidings",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2026-12-27",
+  "weekday": "Sunday",
+  "surah": 5,
+  "name": "Al-Ma'idah",
+  "meaning": "The Table Spread",
+  "minutes": 68,
+  "publish_utc": "16:00",
+  "notes": [],
+  "short": {
+   "key": "6-1-165",
+   "surah": 6,
+   "hook": "Surah Al-An'am – The Cattle",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2026-12-28",
+  "weekday": "Monday",
+  "surah": 103,
+  "name": "Al-'Asr",
+  "meaning": "The Time",
+  "minutes": 1,
+  "publish_utc": "16:00",
+  "notes": [],
+  "short": {
+   "key": "103-1-3",
+   "surah": 103,
+   "hook": "By time – the whole of life in three verses",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2026-12-29",
+  "weekday": "Tuesday",
+  "surah": 108,
+  "name": "Al-Kawthar",
+  "meaning": "Abundance",
+  "minutes": 0,
+  "publish_utc": "16:00",
+  "notes": [],
+  "short": {
+   "key": "108-1-3",
+   "surah": 108,
+   "hook": "The shortest surah of the Qur'an",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2026-12-30",
+  "weekday": "Wednesday",
+  "surah": 109,
+  "name": "Al-Kafirun",
+  "meaning": "The Disbelievers",
+  "minutes": 1,
+  "publish_utc": "16:00",
+  "notes": [],
+  "short": {
+   "key": "109-1-6",
+   "surah": 109,
+   "hook": "To you your religion, to me mine",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2026-12-31",
+  "weekday": "Thursday",
+  "surah": 110,
+  "name": "An-Nasr",
+  "meaning": "The Divine Support",
+  "minutes": 1,
+  "publish_utc": "16:00",
+  "notes": [],
+  "short": {
+   "key": "110-1-3",
+   "surah": 110,
+   "hook": "When the victory of Allah comes",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2027-01-01",
+  "weekday": "Friday",
+  "surah": 99,
+  "name": "Az-Zalzalah",
+  "meaning": "The Earthquake",
+  "minutes": 1,
+  "publish_utc": "16:00",
+  "notes": [
+   "petak: podsjetnik za El-Kehf (community post)"
+  ],
+  "short": {
+   "key": "99-7-8",
+   "surah": 99,
+   "hook": "Even an atom's weight of good",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2027-01-02",
+  "weekday": "Saturday",
+  "surah": 4,
+  "name": "An-Nisa",
+  "meaning": "The Women",
+  "minutes": 84,
+  "publish_utc": "16:00",
+  "notes": [],
+  "short": {
+   "key": "5-1-120",
+   "surah": 5,
+   "hook": "Surah Al-Ma'idah – The Table Spread",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2027-01-03",
+  "weekday": "Sunday",
+  "surah": 3,
+  "name": "Ali 'Imran",
+  "meaning": "The Family of Imran",
+  "minutes": 92,
+  "publish_utc": "16:00",
+  "notes": [],
+  "short": {
+   "key": "3-26-27",
+   "surah": 3,
+   "hook": "Say: O Allah, Owner of all sovereignty",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2027-01-04",
+  "weekday": "Monday",
+  "surah": 102,
+  "name": "At-Takathur",
+  "meaning": "The Rivalry in Increase",
+  "minutes": 1,
+  "publish_utc": "16:00",
+  "notes": [],
+  "short": {
+   "key": "3-190-191",
+   "surah": 3,
+   "hook": "Signs for people who reflect",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2027-01-05",
+  "weekday": "Tuesday",
+  "surah": 105,
+  "name": "Al-Fil",
+  "meaning": "The Elephant",
+  "minutes": 1,
+  "publish_utc": "16:00",
+  "notes": [],
+  "short": {
+   "key": "4-1-176",
+   "surah": 4,
+   "hook": "Surah An-Nisa – The Women",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2027-01-06",
+  "weekday": "Wednesday",
+  "surah": 107,
+  "name": "Al-Ma'un",
+  "meaning": "Small Kindnesses",
+  "minutes": 1,
+  "publish_utc": "16:00",
+  "notes": [],
+  "short": {
+   "key": "102-1-8",
+   "surah": 102,
+   "hook": "Surah At-Takathur – The Rivalry in Increase",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2027-01-07",
+  "weekday": "Thursday",
+  "surah": 111,
+  "name": "Al-Masad",
+  "meaning": "The Palm Fibre",
+  "minutes": 1,
+  "publish_utc": "16:00",
+  "notes": [],
+  "short": {
+   "key": "105-1-5",
+   "surah": 105,
+   "hook": "Surah Al-Fil – The Elephant",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2027-01-08",
+  "weekday": "Friday",
+  "surah": 73,
+  "name": "Al-Muzzammil",
+  "meaning": "The Enshrouded One",
+  "minutes": 5,
+  "publish_utc": "16:00",
+  "notes": [
+   "petak: podsjetnik za El-Kehf (community post)"
+  ],
+  "short": {
+   "key": "107-1-7",
+   "surah": 107,
+   "hook": "Surah Al-Ma'un – Small Kindnesses",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2027-01-09",
+  "weekday": "Saturday",
+  "surah": 89,
+  "name": "Al-Fajr",
+  "meaning": "The Dawn",
+  "minutes": 4,
+  "publish_utc": "16:00",
+  "notes": [],
+  "short": {
+   "key": "89-27-30",
+   "surah": 89,
+   "hook": "O tranquil soul, return to your Lord",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2027-01-10",
+  "weekday": "Sunday",
+  "surah": 87,
+  "name": "Al-A'la",
+  "meaning": "The Most High",
+  "minutes": 2,
+  "publish_utc": "16:00",
+  "notes": [],
+  "short": {
+   "key": "111-1-5",
+   "surah": 111,
+   "hook": "Surah Al-Masad – The Palm Fibre",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2027-01-11",
+  "weekday": "Monday",
+  "surah": 88,
+  "name": "Al-Ghashiyah",
+  "meaning": "The Overwhelming",
+  "minutes": 2,
+  "publish_utc": "16:00",
+  "notes": [],
+  "short": {
+   "key": "73-1-20",
+   "surah": 73,
+   "hook": "Surah Al-Muzzammil – The Enshrouded One",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2027-01-12",
+  "weekday": "Tuesday",
+  "surah": 91,
+  "name": "Ash-Shams",
+  "meaning": "The Sun",
+  "minutes": 1,
+  "publish_utc": "16:00",
+  "notes": [],
+  "short": {
+   "key": "87-1-19",
+   "surah": 87,
+   "hook": "Surah Al-A'la – The Most High",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2027-01-13",
+  "weekday": "Wednesday",
+  "surah": 92,
+  "name": "Al-Layl",
+  "meaning": "The Night",
+  "minutes": 2,
+  "publish_utc": "16:00",
+  "notes": [],
+  "short": {
+   "key": "88-1-26",
+   "surah": 88,
+   "hook": "Surah Al-Ghashiyah – The Overwhelming",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2027-01-14",
+  "weekday": "Thursday",
+  "surah": 95,
+  "name": "At-Tin",
+  "meaning": "The Fig",
+  "minutes": 1,
+  "publish_utc": "16:00",
+  "notes": [],
+  "short": {
+   "key": "91-1-15",
+   "surah": 91,
+   "hook": "Surah Ash-Shams – The Sun",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2027-01-15",
+  "weekday": "Friday",
+  "surah": 96,
+  "name": "Al-'Alaq",
+  "meaning": "The Clot",
+  "minutes": 2,
+  "publish_utc": "16:00",
+  "notes": [
+   "petak: podsjetnik za El-Kehf (community post)"
+  ],
+  "short": {
+   "key": "92-1-21",
+   "surah": 92,
+   "hook": "Surah Al-Layl – The Night",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2027-01-16",
+  "weekday": "Saturday",
+  "surah": 98,
+  "name": "Al-Bayyinah",
+  "meaning": "The Clear Evidence",
+  "minutes": 2,
+  "publish_utc": "16:00",
+  "notes": [],
+  "short": {
+   "key": "95-1-8",
+   "surah": 95,
+   "hook": "Surah At-Tin – The Fig",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2027-01-17",
+  "weekday": "Sunday",
+  "surah": 100,
+  "name": "Al-'Adiyat",
+  "meaning": "The Chargers",
+  "minutes": 1,
+  "publish_utc": "16:00",
+  "notes": [],
+  "short": {
+   "key": "96-1-19",
+   "surah": 96,
+   "hook": "Surah Al-'Alaq – The Clot",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2027-01-18",
+  "weekday": "Monday",
+  "surah": 101,
+  "name": "Al-Qari'ah",
+  "meaning": "The Calamity",
+  "minutes": 1,
+  "publish_utc": "16:00",
+  "notes": [],
+  "short": {
+   "key": "98-1-8",
+   "surah": 98,
+   "hook": "Surah Al-Bayyinah – The Clear Evidence",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2027-01-19",
+  "weekday": "Tuesday",
+  "surah": 104,
+  "name": "Al-Humazah",
+  "meaning": "The Slanderer",
+  "minutes": 1,
+  "publish_utc": "16:00",
+  "notes": [],
+  "short": {
+   "key": "100-1-11",
+   "surah": 100,
+   "hook": "Surah Al-'Adiyat – The Chargers",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2027-01-20",
+  "weekday": "Wednesday",
+  "surah": 106,
+  "name": "Quraysh",
+  "meaning": "Quraysh",
+  "minutes": 1,
+  "publish_utc": "16:00",
+  "notes": [],
+  "short": {
+   "key": "101-1-11",
+   "surah": 101,
+   "hook": "Surah Al-Qari'ah – The Calamity",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2027-01-21",
+  "weekday": "Thursday",
+  "surah": 90,
+  "name": "Al-Balad",
+  "meaning": "The City",
+  "minutes": 2,
+  "publish_utc": "16:00",
+  "notes": [],
+  "short": {
+   "key": "104-1-9",
+   "surah": 104,
+   "hook": "Surah Al-Humazah – The Slanderer",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2027-01-22",
+  "weekday": "Friday",
+  "surah": 86,
+  "name": "At-Tariq",
+  "meaning": "The Night Comer",
+  "minutes": 2,
+  "publish_utc": "16:00",
+  "notes": [
+   "petak: podsjetnik za El-Kehf (community post)"
+  ],
+  "short": {
+   "key": "106-1-4",
+   "surah": 106,
+   "hook": "Surah Quraysh – Quraysh",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2027-01-23",
+  "weekday": "Saturday",
+  "surah": 85,
+  "name": "Al-Buruj",
+  "meaning": "The Constellations",
+  "minutes": 3,
+  "publish_utc": "16:00",
+  "notes": [],
+  "short": {
+   "key": "90-1-20",
+   "surah": 90,
+   "hook": "Surah Al-Balad – The City",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2027-01-24",
+  "weekday": "Sunday",
+  "surah": 84,
+  "name": "Al-Inshiqaq",
+  "meaning": "The Splitting Open",
+  "minutes": 3,
+  "publish_utc": "16:00",
+  "notes": [],
+  "short": {
+   "key": "86-1-17",
+   "surah": 86,
+   "hook": "Surah At-Tariq – The Night Comer",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2027-01-25",
+  "weekday": "Monday",
+  "surah": 83,
+  "name": "Al-Mutaffifin",
+  "meaning": "The Defrauders",
+  "minutes": 5,
+  "publish_utc": "16:00",
+  "notes": [],
+  "short": {
+   "key": "85-1-22",
+   "surah": 85,
+   "hook": "Surah Al-Buruj – The Constellations",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2027-01-26",
+  "weekday": "Tuesday",
+  "surah": 82,
+  "name": "Al-Infitar",
+  "meaning": "The Cleaving",
+  "minutes": 2,
+  "publish_utc": "16:00",
+  "notes": [],
+  "short": {
+   "key": "84-1-25",
+   "surah": 84,
+   "hook": "Surah Al-Inshiqaq – The Splitting Open",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2027-01-27",
+  "weekday": "Wednesday",
+  "surah": 81,
+  "name": "At-Takwir",
+  "meaning": "The Folding Up",
+  "minutes": 3,
+  "publish_utc": "16:00",
+  "notes": [],
+  "short": {
+   "key": "83-1-36",
+   "surah": 83,
+   "hook": "Surah Al-Mutaffifin – The Defrauders",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2027-01-28",
+  "weekday": "Thursday",
+  "surah": 80,
+  "name": "'Abasa",
+  "meaning": "He Frowned",
+  "minutes": 4,
+  "publish_utc": "16:00",
+  "notes": [],
+  "short": {
+   "key": "82-1-19",
+   "surah": 82,
+   "hook": "Surah Al-Infitar – The Cleaving",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2027-01-29",
+  "weekday": "Friday",
+  "surah": 79,
+  "name": "An-Nazi'at",
+  "meaning": "Those Who Pull Out",
+  "minutes": 5,
+  "publish_utc": "16:00",
+  "notes": [
+   "petak: podsjetnik za El-Kehf (community post)"
+  ],
+  "short": {
+   "key": "81-1-29",
+   "surah": 81,
+   "hook": "Surah At-Takwir – The Folding Up",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2027-01-30",
+  "weekday": "Saturday",
+  "surah": 77,
+  "name": "Al-Mursalat",
+  "meaning": "Those Sent Forth",
+  "minutes": 6,
+  "publish_utc": "16:00",
+  "notes": [],
+  "short": {
+   "key": "80-1-42",
+   "surah": 80,
+   "hook": "Surah 'Abasa – He Frowned",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2027-01-31",
+  "weekday": "Sunday",
+  "surah": 76,
+  "name": "Al-Insan",
+  "meaning": "Man",
+  "minutes": 7,
+  "publish_utc": "16:00",
+  "notes": [],
+  "short": {
+   "key": "79-1-46",
+   "surah": 79,
+   "hook": "Surah An-Nazi'at – Those Who Pull Out",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2027-02-01",
+  "weekday": "Monday",
+  "surah": 75,
+  "name": "Al-Qiyamah",
+  "meaning": "The Resurrection",
+  "minutes": 4,
+  "publish_utc": "16:00",
+  "notes": [],
+  "short": {
+   "key": "77-1-50",
+   "surah": 77,
+   "hook": "Surah Al-Mursalat – Those Sent Forth",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2027-02-02",
+  "weekday": "Tuesday",
+  "surah": 74,
+  "name": "Al-Muddaththir",
+  "meaning": "The Cloaked One",
+  "minutes": 7,
+  "publish_utc": "16:00",
+  "notes": [],
+  "short": {
+   "key": "76-1-31",
+   "surah": 76,
+   "hook": "Surah Al-Insan – Man",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2027-02-03",
+  "weekday": "Wednesday",
+  "surah": 72,
+  "name": "Al-Jinn",
+  "meaning": "The Jinn",
+  "minutes": 6,
+  "publish_utc": "16:00",
+  "notes": [],
+  "short": {
+   "key": "75-1-40",
+   "surah": 75,
+   "hook": "Surah Al-Qiyamah – The Resurrection",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2027-02-04",
+  "weekday": "Thursday",
+  "surah": 71,
+  "name": "Nuh",
+  "meaning": "Noah",
+  "minutes": 5,
+  "publish_utc": "16:00",
+  "notes": [],
+  "short": {
+   "key": "74-1-56",
+   "surah": 74,
+   "hook": "Surah Al-Muddaththir – The Cloaked One",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2027-02-05",
+  "weekday": "Friday",
+  "surah": 70,
+  "name": "Al-Ma'arij",
+  "meaning": "The Ascending Stairways",
+  "minutes": 6,
+  "publish_utc": "16:00",
+  "notes": [
+   "petak: podsjetnik za El-Kehf (community post)"
+  ],
+  "short": {
+   "key": "72-1-28",
+   "surah": 72,
+   "hook": "Surah Al-Jinn – The Jinn",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2027-02-06",
+  "weekday": "Saturday",
+  "surah": 69,
+  "name": "Al-Haqqah",
+  "meaning": "The Inevitable Reality",
+  "minutes": 7,
+  "publish_utc": "16:00",
+  "notes": [],
+  "short": {
+   "key": "71-1-28",
+   "surah": 71,
+   "hook": "Surah Nuh – Noah",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2027-02-07",
+  "weekday": "Sunday",
+  "surah": 2,
+  "name": "Al-Baqarah",
+  "meaning": "The Cow",
+  "minutes": 143,
+  "publish_utc": "16:00",
+  "notes": [],
+  "short": {
+   "key": "2-255",
+   "surah": 2,
+   "hook": "Ayat al-Kursi – the greatest verse of the Qur'an",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2027-02-08",
+  "weekday": "Monday",
+  "surah": 68,
+  "name": "Al-Qalam",
+  "meaning": "The Pen",
+  "minutes": 8,
+  "publish_utc": "16:00",
+  "notes": [
+   "Ramazan, dan 1"
+  ],
+  "short": {
+   "key": "2-285-286",
+   "surah": 2,
+   "hook": "The last two verses of Al-Baqarah",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2027-02-09",
+  "weekday": "Tuesday",
+  "surah": 66,
+  "name": "At-Tahrim",
+  "meaning": "The Prohibition",
+  "minutes": 6,
+  "publish_utc": "16:00",
+  "notes": [
+   "Ramazan, dan 2"
+  ],
+  "short": {
+   "key": "2-186",
+   "surah": 2,
+   "hook": "\"I am near\" – Allah answers every call",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2027-02-10",
+  "weekday": "Wednesday",
+  "surah": 65,
+  "name": "At-Talaq",
+  "meaning": "The Divorce",
+  "minutes": 6,
+  "publish_utc": "16:00",
+  "notes": [
+   "Ramazan, dan 3"
+  ],
+  "short": {
+   "key": "2-152-153",
+   "surah": 2,
+   "hook": "Remember Me, I will remember you",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2027-02-11",
+  "weekday": "Thursday",
+  "surah": 64,
+  "name": "At-Taghabun",
+  "meaning": "Mutual Disillusion",
+  "minutes": 6,
+  "publish_utc": "16:00",
+  "notes": [
+   "Ramazan, dan 4"
+  ],
+  "short": {
+   "key": "2-201",
+   "surah": 2,
+   "hook": "The most complete dua: Rabbana atina",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2027-02-12",
+  "weekday": "Friday",
+  "surah": 63,
+  "name": "Al-Munafiqun",
+  "meaning": "The Hypocrites",
+  "minutes": 4,
+  "publish_utc": "16:00",
+  "notes": [
+   "Ramazan, dan 5",
+   "petak: podsjetnik za El-Kehf (community post)"
+  ],
+  "short": {
+   "key": "65-2-3",
+   "surah": 65,
+   "hook": "Whoever is mindful of Allah, He makes a way out",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2027-02-13",
+  "weekday": "Saturday",
+  "surah": 62,
+  "name": "Al-Jumu'ah",
+  "meaning": "Friday",
+  "minutes": 4,
+  "publish_utc": "16:00",
+  "notes": [
+   "Ramazan, dan 6"
+  ],
+  "short": {
+   "key": "70-1-44",
+   "surah": 70,
+   "hook": "Surah Al-Ma'arij – The Ascending Stairways",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2027-02-14",
+  "weekday": "Sunday",
+  "surah": 61,
+  "name": "As-Saf",
+  "meaning": "The Ranks",
+  "minutes": 5,
+  "publish_utc": "16:00",
+  "notes": [
+   "Ramazan, dan 7"
+  ],
+  "short": {
+   "key": "69-1-52",
+   "surah": 69,
+   "hook": "Surah Al-Haqqah – The Inevitable Reality",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2027-02-15",
+  "weekday": "Monday",
+  "surah": 60,
+  "name": "Al-Mumtahanah",
+  "meaning": "The Examined One",
+  "minutes": 9,
+  "publish_utc": "16:00",
+  "notes": [
+   "Ramazan, dan 8"
+  ],
+  "short": {
+   "key": "68-1-52",
+   "surah": 68,
+   "hook": "Surah Al-Qalam – The Pen",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2027-02-16",
+  "weekday": "Tuesday",
+  "surah": 59,
+  "name": "Al-Hashr",
+  "meaning": "The Exile",
+  "minutes": 12,
+  "publish_utc": "16:00",
+  "notes": [
+   "Ramazan, dan 9"
+  ],
+  "short": {
+   "key": "59-22-24",
+   "surah": 59,
+   "hook": "The Most Beautiful Names of Allah",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2027-02-17",
+  "weekday": "Wednesday",
+  "surah": 58,
+  "name": "Al-Mujadila",
+  "meaning": "The Pleading Woman",
+  "minutes": 11,
+  "publish_utc": "16:00",
+  "notes": [
+   "Ramazan, dan 10"
+  ],
+  "short": {
+   "key": "66-1-12",
+   "surah": 66,
+   "hook": "Surah At-Tahrim – The Prohibition",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2027-02-18",
+  "weekday": "Thursday",
+  "surah": 57,
+  "name": "Al-Hadid",
+  "meaning": "The Iron",
+  "minutes": 15,
+  "publish_utc": "16:00",
+  "notes": [
+   "Ramazan, dan 11"
+  ],
+  "short": {
+   "key": "64-1-18",
+   "surah": 64,
+   "hook": "Surah At-Taghabun – Mutual Disillusion",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2027-02-19",
+  "weekday": "Friday",
+  "surah": 54,
+  "name": "Al-Qamar",
+  "meaning": "The Moon",
+  "minutes": 9,
+  "publish_utc": "16:00",
+  "notes": [
+   "Ramazan, dan 12",
+   "petak: podsjetnik za El-Kehf (community post)"
+  ],
+  "short": {
+   "key": "63-1-11",
+   "surah": 63,
+   "hook": "Surah Al-Munafiqun – The Hypocrites",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2027-02-20",
+  "weekday": "Saturday",
+  "surah": 53,
+  "name": "An-Najm",
+  "meaning": "The Star",
+  "minutes": 9,
+  "publish_utc": "16:00",
+  "notes": [
+   "Ramazan, dan 13"
+  ],
+  "short": {
+   "key": "62-1-11",
+   "surah": 62,
+   "hook": "Surah Al-Jumu'ah – Friday",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2027-02-21",
+  "weekday": "Sunday",
+  "surah": 52,
+  "name": "At-Tur",
+  "meaning": "The Mount",
+  "minutes": 9,
+  "publish_utc": "16:00",
+  "notes": [
+   "Ramazan, dan 14"
+  ],
+  "short": {
+   "key": "61-1-14",
+   "surah": 61,
+   "hook": "Surah As-Saf – The Ranks",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2027-02-22",
+  "weekday": "Monday",
+  "surah": 51,
+  "name": "Adh-Dhariyat",
+  "meaning": "The Winnowing Winds",
+  "minutes": 9,
+  "publish_utc": "16:00",
+  "notes": [
+   "Ramazan, dan 15"
+  ],
+  "short": {
+   "key": "60-1-13",
+   "surah": 60,
+   "hook": "Surah Al-Mumtahanah – The Examined One",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2027-02-23",
+  "weekday": "Tuesday",
+  "surah": 50,
+  "name": "Qaf",
+  "meaning": "Qaf",
+  "minutes": 8,
+  "publish_utc": "16:00",
+  "notes": [
+   "Ramazan, dan 16"
+  ],
+  "short": {
+   "key": "50-16",
+   "surah": 50,
+   "hook": "Closer to you than your jugular vein",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2027-02-24",
+  "weekday": "Wednesday",
+  "surah": 49,
+  "name": "Al-Hujurat",
+  "meaning": "The Private Chambers",
+  "minutes": 10,
+  "publish_utc": "16:00",
+  "notes": [
+   "Ramazan, dan 17"
+  ],
+  "short": {
+   "key": "49-13",
+   "surah": 49,
+   "hook": "The most honoured of you in the sight of Allah",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2027-02-25",
+  "weekday": "Thursday",
+  "surah": 48,
+  "name": "Al-Fath",
+  "meaning": "The Victory",
+  "minutes": 13,
+  "publish_utc": "16:00",
+  "notes": [
+   "Ramazan, dan 18"
+  ],
+  "short": {
+   "key": "58-1-22",
+   "surah": 58,
+   "hook": "Surah Al-Mujadila – The Pleading Woman",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2027-02-26",
+  "weekday": "Friday",
+  "surah": 47,
+  "name": "Muhammad",
+  "meaning": "Muhammad",
+  "minutes": 13,
+  "publish_utc": "16:00",
+  "notes": [
+   "Ramazan, dan 19",
+   "petak: podsjetnik za El-Kehf (community post)"
+  ],
+  "short": {
+   "key": "57-1-29",
+   "surah": 57,
+   "hook": "Surah Al-Hadid – The Iron",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2027-02-27",
+  "weekday": "Saturday",
+  "surah": 46,
+  "name": "Al-Ahqaf",
+  "meaning": "The Wind-Curved Sandhills",
+  "minutes": 15,
+  "publish_utc": "16:00",
+  "notes": [
+   "Ramazan, dan 20"
+  ],
+  "short": {
+   "key": "54-1-55",
+   "surah": 54,
+   "hook": "Surah Al-Qamar – The Moon",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2027-02-28",
+  "weekday": "Sunday",
+  "surah": 45,
+  "name": "Al-Jathiyah",
+  "meaning": "The Kneeling",
+  "minutes": 11,
+  "publish_utc": "16:00",
+  "notes": [
+   "Ramazan, dan 21"
+  ],
+  "short": {
+   "key": "53-1-62",
+   "surah": 53,
+   "hook": "Surah An-Najm – The Star",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2027-03-01",
+  "weekday": "Monday",
+  "surah": 44,
+  "name": "Ad-Dukhan",
+  "meaning": "The Smoke",
+  "minutes": 10,
+  "publish_utc": "16:00",
+  "notes": [
+   "Ramazan, dan 22"
+  ],
+  "short": {
+   "key": "52-1-49",
+   "surah": 52,
+   "hook": "Surah At-Tur – The Mount",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2027-03-02",
+  "weekday": "Tuesday",
+  "surah": 43,
+  "name": "Az-Zukhruf",
+  "meaning": "Ornaments of Gold",
+  "minutes": 21,
+  "publish_utc": "16:00",
+  "notes": [
+   "Ramazan, dan 23"
+  ],
+  "short": {
+   "key": "51-1-60",
+   "surah": 51,
+   "hook": "Surah Adh-Dhariyat – The Winnowing Winds",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2027-03-03",
+  "weekday": "Wednesday",
+  "surah": 42,
+  "name": "Ash-Shuraa",
+  "meaning": "The Consultation",
+  "minutes": 23,
+  "publish_utc": "16:00",
+  "notes": [
+   "Ramazan, dan 24"
+  ],
+  "short": {
+   "key": "48-1-29",
+   "surah": 48,
+   "hook": "Surah Al-Fath – The Victory",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2027-03-04",
+  "weekday": "Thursday",
+  "surah": 41,
+  "name": "Fussilat",
+  "meaning": "Explained in Detail",
+  "minutes": 21,
+  "publish_utc": "16:00",
+  "notes": [
+   "Ramazan, dan 25"
+  ],
+  "short": {
+   "key": "47-1-38",
+   "surah": 47,
+   "hook": "Surah Muhammad – Muhammad",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2027-03-05",
+  "weekday": "Friday",
+  "surah": 97,
+  "name": "Al-Qadr",
+  "meaning": "The Night of Decree",
+  "minutes": 1,
+  "publish_utc": "16:00",
+  "notes": [
+   "Ramazan, dan 26",
+   "27. noć Ramazana (Lejletul-kadr)",
+   "petak: podsjetnik za El-Kehf (community post)"
+  ],
+  "short": {
+   "key": "97-1-5",
+   "surah": 97,
+   "hook": "The Night of Decree – better than a thousand months",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2027-03-06",
+  "weekday": "Saturday",
+  "surah": 40,
+  "name": "Ghafir",
+  "meaning": "The Forgiver",
+  "minutes": 28,
+  "publish_utc": "16:00",
+  "notes": [
+   "Ramazan, dan 27"
+  ],
+  "short": {
+   "key": "40-60",
+   "surah": 40,
+   "hook": "Call upon Me, I will respond to you",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2027-03-07",
+  "weekday": "Sunday",
+  "surah": 39,
+  "name": "Az-Zumar",
+  "meaning": "The Groups",
+  "minutes": 26,
+  "publish_utc": "16:00",
+  "notes": [
+   "Ramazan, dan 28"
+  ],
+  "short": {
+   "key": "39-53",
+   "surah": 39,
+   "hook": "Never despair of the mercy of Allah",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2027-03-08",
+  "weekday": "Monday",
+  "surah": 38,
+  "name": "Sad",
+  "meaning": "Sad",
+  "minutes": 18,
+  "publish_utc": "16:00",
+  "notes": [
+   "Ramazan, dan 29"
+  ],
+  "short": {
+   "key": "46-1-35",
+   "surah": 46,
+   "hook": "Surah Al-Ahqaf – The Wind-Curved Sandhills",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2027-03-09",
+  "weekday": "Tuesday",
+  "surah": 37,
+  "name": "As-Saffat",
+  "meaning": "Those Ranged in Ranks",
+  "minutes": 24,
+  "publish_utc": "16:00",
+  "notes": [
+   "Ramazan, dan 30"
+  ],
+  "short": {
+   "key": "45-1-37",
+   "surah": 45,
+   "hook": "Surah Al-Jathiyah – The Kneeling",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2027-03-10",
+  "weekday": "Wednesday",
+  "surah": 35,
+  "name": "Fatir",
+  "meaning": "The Originator",
+  "minutes": 17,
+  "publish_utc": "16:00",
+  "notes": [],
+  "short": {
+   "key": "44-1-59",
+   "surah": 44,
+   "hook": "Surah Ad-Dukhan – The Smoke",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2027-03-11",
+  "weekday": "Thursday",
+  "surah": 34,
+  "name": "Saba",
+  "meaning": "Sheba",
+  "minutes": 22,
+  "publish_utc": "16:00",
+  "notes": [],
+  "short": {
+   "key": "43-1-89",
+   "surah": 43,
+   "hook": "Surah Az-Zukhruf – Ornaments of Gold",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2027-03-12",
+  "weekday": "Friday",
+  "surah": 33,
+  "name": "Al-Ahzab",
+  "meaning": "The Confederates",
+  "minutes": 34,
+  "publish_utc": "16:00",
+  "notes": [
+   "petak: podsjetnik za El-Kehf (community post)"
+  ],
+  "short": {
+   "key": "42-1-53",
+   "surah": 42,
+   "hook": "Surah Ash-Shuraa – The Consultation",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2027-03-13",
+  "weekday": "Saturday",
+  "surah": 31,
+  "name": "Luqman",
+  "meaning": "Luqman",
+  "minutes": 13,
+  "publish_utc": "16:00",
+  "notes": [],
+  "short": {
+   "key": "41-1-54",
+   "surah": 41,
+   "hook": "Surah Fussilat – Explained in Detail",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2027-03-14",
+  "weekday": "Sunday",
+  "surah": 30,
+  "name": "Ar-Rum",
+  "meaning": "The Romans",
+  "minutes": 21,
+  "publish_utc": "16:00",
+  "notes": [],
+  "short": {
+   "key": "38-1-88",
+   "surah": 38,
+   "hook": "Surah Sad – Sad",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2027-03-15",
+  "weekday": "Monday",
+  "surah": 29,
+  "name": "Al-'Ankabut",
+  "meaning": "The Spider",
+  "minutes": 25,
+  "publish_utc": "16:00",
+  "notes": [],
+  "short": {
+   "key": "37-1-182",
+   "surah": 37,
+   "hook": "Surah As-Saffat – Those Ranged in Ranks",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2027-03-16",
+  "weekday": "Tuesday",
+  "surah": 28,
+  "name": "Al-Qasas",
+  "meaning": "The Stories",
+  "minutes": 36,
+  "publish_utc": "16:00",
+  "notes": [],
+  "short": {
+   "key": "35-1-45",
+   "surah": 35,
+   "hook": "Surah Fatir – The Originator",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2027-03-17",
+  "weekday": "Wednesday",
+  "surah": 27,
+  "name": "An-Naml",
+  "meaning": "The Ant",
+  "minutes": 30,
+  "publish_utc": "16:00",
+  "notes": [],
+  "short": {
+   "key": "34-1-54",
+   "surah": 34,
+   "hook": "Surah Saba – Sheba",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2027-03-18",
+  "weekday": "Thursday",
+  "surah": 26,
+  "name": "Ash-Shu'ara",
+  "meaning": "The Poets",
+  "minutes": 38,
+  "publish_utc": "16:00",
+  "notes": [],
+  "short": {
+   "key": "33-1-73",
+   "surah": 33,
+   "hook": "Surah Al-Ahzab – The Confederates",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2027-03-19",
+  "weekday": "Friday",
+  "surah": 25,
+  "name": "Al-Furqan",
+  "meaning": "The Criterion",
+  "minutes": 18,
+  "publish_utc": "16:00",
+  "notes": [
+   "petak: podsjetnik za El-Kehf (community post)"
+  ],
+  "short": {
+   "key": "31-1-34",
+   "surah": 31,
+   "hook": "Surah Luqman – Luqman",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2027-03-20",
+  "weekday": "Saturday",
+  "surah": 24,
+  "name": "An-Nur",
+  "meaning": "The Light",
+  "minutes": 36,
+  "publish_utc": "16:00",
+  "notes": [],
+  "short": {
+   "key": "24-35",
+   "surah": 24,
+   "hook": "The Verse of Light",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2027-03-21",
+  "weekday": "Sunday",
+  "surah": 23,
+  "name": "Al-Mu'minun",
+  "meaning": "The Believers",
+  "minutes": 26,
+  "publish_utc": "16:00",
+  "notes": [],
+  "short": {
+   "key": "30-1-60",
+   "surah": 30,
+   "hook": "Surah Ar-Rum – The Romans",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2027-03-22",
+  "weekday": "Monday",
+  "surah": 22,
+  "name": "Al-Hajj",
+  "meaning": "The Pilgrimage",
+  "minutes": 30,
+  "publish_utc": "16:00",
+  "notes": [],
+  "short": {
+   "key": "29-1-69",
+   "surah": 29,
+   "hook": "Surah Al-'Ankabut – The Spider",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2027-03-23",
+  "weekday": "Tuesday",
+  "surah": 21,
+  "name": "Al-Anbya",
+  "meaning": "The Prophets",
+  "minutes": 32,
+  "publish_utc": "16:00",
+  "notes": [],
+  "short": {
+   "key": "21-87",
+   "surah": 21,
+   "hook": "The dua of Yunus in the belly of the whale",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2027-03-24",
+  "weekday": "Wednesday",
+  "surah": 20,
+  "name": "Taha",
+  "meaning": "Ta-Ha",
+  "minutes": 30,
+  "publish_utc": "16:00",
+  "notes": [],
+  "short": {
+   "key": "20-25-28",
+   "surah": 20,
+   "hook": "The dua of Musa: My Lord, expand my chest",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2027-03-25",
+  "weekday": "Thursday",
+  "surah": 17,
+  "name": "Al-Isra",
+  "meaning": "The Night Journey",
+  "minutes": 32,
+  "publish_utc": "16:00",
+  "notes": [],
+  "short": {
+   "key": "17-23-24",
+   "surah": 17,
+   "hook": "How the Qur'an tells us to treat our parents",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2027-03-26",
+  "weekday": "Friday",
+  "surah": 15,
+  "name": "Al-Hijr",
+  "meaning": "The Rocky Tract",
+  "minutes": 20,
+  "publish_utc": "16:00",
+  "notes": [
+   "petak: podsjetnik za El-Kehf (community post)"
+  ],
+  "short": {
+   "key": "28-1-88",
+   "surah": 28,
+   "hook": "Surah Al-Qasas – The Stories",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2027-03-27",
+  "weekday": "Saturday",
+  "surah": 14,
+  "name": "Ibrahim",
+  "meaning": "Abraham",
+  "minutes": 23,
+  "publish_utc": "16:00",
+  "notes": [],
+  "short": {
+   "key": "14-7",
+   "surah": 14,
+   "hook": "Be grateful and He will give you more",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2027-03-28",
+  "weekday": "Sunday",
+  "surah": 13,
+  "name": "Ar-Ra'd",
+  "meaning": "The Thunder",
+  "minutes": 21,
+  "publish_utc": "16:00",
+  "notes": [],
+  "short": {
+   "key": "13-28",
+   "surah": 13,
+   "hook": "Hearts find rest only in remembrance of Allah",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2027-03-29",
+  "weekday": "Monday",
+  "surah": 10,
+  "name": "Yunus",
+  "meaning": "Jonah",
+  "minutes": 43,
+  "publish_utc": "16:00",
+  "notes": [],
+  "short": {
+   "key": "27-1-93",
+   "surah": 27,
+   "hook": "Surah An-Naml – The Ant",
+   "publish_utc": "19:00"
+  }
+ },
+ {
+  "date": "2027-03-30",
+  "weekday": "Tuesday",
+  "surah": 8,
+  "name": "Al-Anfal",
+  "meaning": "The Spoils of War",
+  "minutes": 37,
+  "publish_utc": "16:00",
+  "notes": [],
+  "short": {
+   "key": "26-1-227",
+   "surah": 26,
+   "hook": "Surah Ash-Shu'ara – The Poets",
+   "publish_utc": "19:00"
+  }
+ }
+]

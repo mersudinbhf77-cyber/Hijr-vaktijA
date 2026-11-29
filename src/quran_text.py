@@ -24,6 +24,9 @@ LANG_LABEL = {"en": "English", "bs": "Bosanski", "de": "Deutsch", "tr": "Türkç
 
 def fetch(surah, edition, local_quran_json=None):
     """vraća listu tekstova po ajetu (index 0 = ajet 1)"""
+    local = ROOT / "data" / "text" / f"{edition}.json"   # tekst spremljen u projekat (offline)
+    if local.exists():
+        return json.loads(local.read_text(encoding="utf-8"))[str(surah)]
     CACHE.mkdir(parents=True, exist_ok=True)
     cp = CACHE / f"{edition}_{surah:03d}.json"
     if cp.exists():

@@ -29,7 +29,24 @@ ilustracije, pa je sve osim **audija** već „čisto“ za monetizaciju.
 - Kanal koji je pun tuđeg audija YouTube često odbije za YPP zbog **reused content** pravila
   (vidi tačku 4).
 
-### ✅ Pronađeno: svih 114 sura, besplatno i za monetizaciju
+### Glavni izbor: šejh Muhammad Ayyub (KFGQPC), iz vašeg Drive foldera
+
+- Snimak cijelog Kur'ana (hafs an Asim), u izdanju **Kompleksa kralja Fahda za štampanje
+  Mushafa** (KFGQPC, Medina).
+- Prema arhiviranoj obavijesti izdavača (link je u `data/audio_sources/ayyoub.json`), snimci
+  su ponuđeni za **slobodnu opću upotrebu**: u aplikacijama, emitovanju i na web stranicama, u
+  Saudijskoj Arabiji i van nje.
+- **YouTube monetizacija i Content ID nisu izričito spomenuti.** Zato:
+  1. prva 2–3 videa uploadujte kao Private i provjerite korak *Checks*;
+  2. pošaljite KFGQPC-u e-mail i tražite pisanu potvrdu (predložak je u `docs/PLAN.md`, tačka 8);
+  3. ako stigne claim, prebacite `audio_source` na `atcovi` (CC0, potpuno sigurno).
+- Originalna obavijest na qurancomplex.gov.sa trenutno nije dostupna, jer je sajt u
+  redizajnu. Arhivirane linkove čuvajte uz projekat.
+- Kvalitet snimka je 64 kbps / 24 kHz. Sistem ga čisti i ujednačava glasnoću, ali to nije
+  studijski kvalitet.
+- Zasluge i zahvala šejhu i Kompleksu automatski idu u završni kadar svakog videa i u opis.
+
+### Rezerva: Atcovi, svih 114 sura, besplatno i za monetizaciju
 
 **Atcovi (Wikimedia Commons)** je volonter koji snima vlastito učenje (hafs an Asim) i
 objavljuje ga kao „own work“. Ima **svih 114 sura** u murattal stilu i 52 sure u mujawwad
