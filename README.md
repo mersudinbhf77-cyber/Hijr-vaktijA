@@ -29,7 +29,8 @@ pip install google-api-python-client google-auth-oauthlib
 python -m src.render_art                 # grafike + thumbnaili za svih 114 sura -> output/art/
 python -m src.render_art 18 --preview    # brzi pregled jedne sure
 
-python -m src.render_video 18            # video za Kehf (učač iz config.json)
+python -m src.download_audio             # besplatni snimci svih 114 sura (CC0 / CC BY-SA, smije se monetizovati)
+python -m src.render_video 18            # video za Kehf (s tim besplatnim audiom)
 python -m src.render_video 1 --reciter minshawi_m
 python -m src.render_video 1 --own-audio snimci/   # vlastiti snimci po ajetu: 001001.mp3, 001002.mp3 ...
 python -m src.render_video 18 --surah-audio cc0/   # besplatni CC0 snimci cijele sure: 001.mp3 ... 114.mp3

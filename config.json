@@ -1,5 +1,6 @@
 {
   "channel_name": "Nur Qur'an",
+  "audio_source": "atcovi",
   "reciter": "alafasy",
   "display_translations": ["en.pickthall"],
   "subtitle_translations": ["en.pickthall"],
@@ -9,6 +10,6 @@
   "monetized": false,
   "no_animals": false,
   "permissions": {"recitation": ""},
-  "own_reciter_name": "",
-  "_napomena": "Tekst (arapski + Pickthall) je slobodan za monetizaciju. Audio: koristite --own-audio s CC0/javno-dobro snimcima ili snimcima za koje imate dozvolu. Vidi docs/PRAVA_I_PRAVILA.md"
+  "own_reciter_name": "Atcovi",
+  "_napomena": "audio_source: atcovi = besplatni CC0 / CC BY-SA snimci svih 114 sura (python -m src.download_audio), dozvoljena monetizacija; zasluge se automatski upisuju u opis. Postavite audio_source na \"\" da koristite poznate učače (reciter) – tada BEZ monetizacije. Vidi docs/PRAVA_I_PRAVILA.md"
 }

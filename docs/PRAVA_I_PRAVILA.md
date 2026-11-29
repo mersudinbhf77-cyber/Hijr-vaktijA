@@ -29,7 +29,23 @@ ilustracije, pa je sve osim **audija** već „čisto“ za monetizaciju.
 - Kanal koji je pun tuđeg audija YouTube često odbije za YPP zbog **reused content** pravila
   (vidi tačku 4).
 
-### Besplatan audio bez ugovora (CC0 / javno dobro)
+### ✅ Pronađeno: svih 114 sura, besplatno i za monetizaciju
+
+**Atcovi (Wikimedia Commons)** je volonter koji snima vlastito učenje (hafs an Asim) i
+objavljuje ga kao „own work“. Ima **svih 114 sura** u murattal stilu i 52 sure u mujawwad
+stilu. Spisak: `data/audio_sources/atcovi.json`.
+- 90 sura je **CC0**: koristite slobodno, bez ikakvih uslova.
+- 24 sure su **CC BY-SA 4.0**: dozvoljena je i monetizacija, ali u opisu morate navesti autora
+  i licencu, a video nosi istu licencu (CC BY-SA). `youtube_meta.py` sve to automatski upisuje
+  u opis.
+- Preuzimanje: `python -m src.download_audio`. Nakon toga `python -m src.render_video 18`
+  automatski koristi te snimke.
+- Prije objave preslušajte suru 14 (u opisu uploada piše „beginning was cut off“) i suru 56
+  (isto trajanje kao 55, možda je postavljen pogrešan fajl).
+- Atcovi je student koji uči kod učitelja, nije poznati kari. Kvalitet glasa procijenite sami
+  na Commons stranici prije nego krenete s cijelim kanalom.
+
+### Besplatan audio bez ugovora (CC0 / javno dobro): ostali izvori
 
 Postoje snimci koje su autori sami dali u **javno dobro (CC0)** ili su označeni kao *Public
 Domain*. CC0 znači: smijete ih koristiti i monetizovati bez dozvole, plaćanja i ugovora.
@@ -37,7 +53,7 @@ Tragovi koje vrijedi provjeriti:
 
 | Izvor | Šta je | Na šta paziti |
 |---|---|---|
-| **Copyright Free Sadaqah** (copyright-free-sadaqah.github.io) | Vlastiti snimci objavljeni pod CC0 1.0; prema njihovom opisu dozvoljeni i u monetizovanim YouTube videima | Provjerite koliko sura imaju i ko uči |
+| **Copyright Free Sadaqah** (copyright-free-sadaqah.github.io) | Vlastiti snimci pod CC0 1.0; izričito dozvoljena monetizacija na YouTubeu | Za sada samo 16 sura: 1 i 100–114 |
 | **Wikimedia Commons** (pretraga „Recitation of the Holy Qur'an“) | Pojedinačne sure pod CC0 ili CC BY-SA 4.0 | CC BY-SA traži navođenje autora u opisu; obično samo kraće sure |
 | **Internet Archive** (npr. kolekcija „Quran-MP3-Ghamdi“, označena Public Domain) | Kompletne zbirke | Oznaku je stavio onaj ko je **uploadovao**, ne nužno učač. Za poznate učače (Ghamdi) to je rizično |
 

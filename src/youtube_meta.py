@@ -47,6 +47,13 @@ def title_ar(s, rec):
     return f"سورة {s['name_ar']} | {rec} | القرآن الكريم مترجم"[:100]
 
 
+ATCOVI = None
+if CFG.get("audio_source") == "atcovi":
+    ATCOVI = json.loads((ROOT / "data" / "audio_sources" / "atcovi.json").read_text(encoding="utf-8"))["murattal"]
+LICENSE_URL = {"CC0": "https://creativecommons.org/publicdomain/zero/1.0/",
+               "CC BY-SA 4.0": "https://creativecommons.org/licenses/by-sa/4.0/"}
+
+
 def description(s, rec_full, chapters=""):
     rev = REV[s["revelation"]]
     tags_line = f"#Quran #Surah{s['transliteration'].replace('-', '').replace(' ', '').replace(chr(39), '')} #QuranRecitation"
@@ -55,8 +62,16 @@ def description(s, rec_full, chapters=""):
             f"🎧 Reciter: {rec_full}\n📖 Arabic text with English translation on screen and English subtitles (CC).\n")
     ch = f"\n⏱ Chapters\n{chapters}\n" if chapters and chapters.count("\n") >= 2 else ""
     perm = CFG.get("permissions", {})
-    rec_line = (f"Recitation: {rec_full} – {perm['recitation']}.\n" if perm.get("recitation")
-                else f"Recitation: {rec_full} – all rights belong to the reciter; non-commercial use.\n")
+    if ATCOVI:
+        e = ATCOVI[str(s["number"])]
+        rec_line = (f"Recitation: \"{e['title'].rsplit('.', 1)[0]}\" by Atcovi, via Wikimedia Commons, "
+                    f"licensed {e['license']} ({LICENSE_URL[e['license']]})\n{e['page']}\n")
+        if e["license"] == "CC BY-SA 4.0":  # share-alike: video s ovim audiom dijeli istu licencu
+            rec_line += "This video is licensed under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).\n"
+    elif perm.get("recitation"):
+        rec_line = f"Recitation: {rec_full} – {perm['recitation']}.\n"
+    else:
+        rec_line = f"Recitation: {rec_full} – all rights belong to the reciter; non-commercial use.\n"
     credits = ("\n— Sources —\n"
                "Arabic text: Tanzil Project (tanzil.net), Uthmani script – used unaltered.\n"
                "English translation: M. M. Pickthall (1930), public domain.\n"
@@ -81,7 +96,7 @@ def tags(s, rec):
 
 
 def playlists(S):
-    rec = short_reciter(CFG["reciter"])
+    rec = "Murattal" if ATCOVI else short_reciter(CFG["reciter"])
     juz_amma = list(range(78, 115))
     return [
         dict(title=f"Complete Qur'an – All 114 Surahs | {rec} | English Translation", surahs=list(range(1, 115))),
@@ -100,7 +115,10 @@ def playlists(S):
 def build():
     S = load_surahs()
     rec_key = CFG["reciter"]
-    rec, rec_full = short_reciter(rec_key), RECITERS[rec_key][0]
+    if ATCOVI:
+        rec, rec_full = "Murattal Recitation", "Atcovi (Wikimedia Commons)"
+    else:
+        rec, rec_full = short_reciter(rec_key), RECITERS[rec_key][0]
     od = ROOT / "output" / "youtube"
     (od / "surahs").mkdir(parents=True, exist_ok=True)
     rows = []

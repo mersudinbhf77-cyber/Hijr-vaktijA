@@ -122,6 +122,11 @@ def render(n, reciter, own_audio=None, test=False, local_text=None, keep_frames=
     frames = out / "frames"
     frames.mkdir(parents=True, exist_ok=True)
     reciter_name = RECITERS[reciter][0] if not (own_audio or surah_audio) else CFG.get("own_reciter_name", "—")
+    if not (own_audio or surah_audio or test) and CFG.get("audio_source") == "atcovi":
+        surah_audio = ROOT / "data" / "audio" / "atcovi"
+        reciter_name = "Atcovi"
+        if not (surah_audio / f"{n:03d}.mp3").exists():
+            raise SystemExit(f"Nema audija za suru {n}. Prvo pokrenite: python -m src.download_audio {n}")
     if surah_audio and Path(surah_audio).is_dir():
         surah_audio = Path(surah_audio) / f"{n:03d}.mp3"
 
