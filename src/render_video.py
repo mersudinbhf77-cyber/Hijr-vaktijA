@@ -44,6 +44,7 @@ OUTRO = 16.0         # završni kadar (YouTube end screen: 5-20 s)
 XF = 0.5             # prelaz između ajeta (s)
 XF_SCENE = 2.0       # prelaz između scena (s)
 SHOT_MAX = 180.0     # najduži kadar kamere (s)
+STYLE = None         # "nature" | "architecture" | "geometric" (prepisuje config.json -> bg_style)
 
 
 def sh(cmd, **kw):
@@ -281,8 +282,15 @@ def render(n, preview=None, keep=False):
     heroes = {}
     for sh_ in shots:
         if sh_["key"] not in heroes:
-            img = render_hero(s, scene=sh_["scene"], palette=sh_["palette"], hires=True,
-                              no_animals=CFG.get("no_animals", False))
+            style = STYLE or CFG.get("bg_style", "")
+            if style:
+                from .art.styles import STYLES
+                moods = ["night", "dawn", "desert"]
+                k = len(heroes)
+                img = STYLES[style](seed=n * 13 + k) if style != "nature" else STYLES[style](seed=n * 13 + k, mood=moods[k % 3])
+            else:
+                img = render_hero(s, scene=sh_["scene"], palette=sh_["palette"], hires=True,
+                                  no_animals=CFG.get("no_animals", False))
             hp = work / f"bg_{sh_['key']}.jpg"
             img.save(hp, quality=93)
             heroes[sh_["key"]] = hp
