@@ -3,11 +3,10 @@
 Ovo je sistem koji za svaku od 114 sura pravi:
 - **originalnu ilustraciju** sa scenom vezanom za suru (Kehf: pećina, Bekare: nacrt krave,
   Ankebut: paukova mreža, Nahl: saće, Nur: niša sa svjetiljkom…), bez ljudskih likova;
-- **YouTube thumbnail** na engleskom i bosanskom;
-- **video 1920×1080**: uvodni kadar s opisom sure, pa ajet po ajet (arapski + 2 prijevoda),
-  sinhronizovano s učenjem;
-- **titlove** na 5 jezika (EN, BS, DE, TR, SQ), **poglavlja**, te **naslov, opis i tagove**
-  s lokalizacijama;
+- **YouTube thumbnail** (engleski);
+- **video 1920×1080**: uvodni kadar s opisom sure, pa ajet po ajet (arapski + engleski
+  prijevod Pickthall, javno dobro), sinhronizovano s učenjem;
+- **engleske titlove**, **poglavlja**, te **naslov, opis i tagove** (plus naslovi na DE/TR/AR);
 - **plejliste** i skriptu za upload.
 
 Svih 114 thumbnaila je već generisano u `output/art/`.
@@ -32,7 +31,8 @@ python -m src.render_art 18 --preview    # brzi pregled jedne sure
 
 python -m src.render_video 18            # video za Kehf (učač iz config.json)
 python -m src.render_video 1 --reciter minshawi_m
-python -m src.render_video 1 --own-audio snimci/   # vlastiti hafiz: 001001.mp3, 001002.mp3 ...
+python -m src.render_video 1 --own-audio snimci/   # vlastiti snimci po ajetu: 001001.mp3, 001002.mp3 ...
+python -m src.render_video 18 --surah-audio cc0/   # besplatni CC0 snimci cijele sure: 001.mp3 ... 114.mp3
 python -m src.render_video all           # svih 114 (traje dugo; Bekare ~2 h audija)
 
 python -m src.youtube_meta               # naslovi, opisi, tagovi, plejliste -> output/youtube/
@@ -55,5 +55,5 @@ assets/fonts/          Amiri Quran, Amiri, Inter (sve SIL Open Font License, doz
 
 ## Izvori
 - Arapski tekst: Tanzil (Uthmani), preko api.alquran.cloud; u build_data: quran-json (QuranEnc)
-- Audio: everyayah.com (samo uz dozvolu za monetizaciju) ili vlastiti snimci
+- Audio: CC0 / javno dobro snimci, vlastiti snimci, ili everyayah.com (bez monetizacije)
 - Fontovi: Amiri / Amiri Quran (Khaled Hosny), Inter (Rasmus Andersson), OFL 1.1

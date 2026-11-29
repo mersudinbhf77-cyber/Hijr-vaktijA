@@ -29,7 +29,6 @@ AUDIO_CACHE = ROOT / "data" / "cache" / "audio"
 BISMILLAH_AR = "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ"
 BISMILLAH_TR = {
     "en": "In the name of Allah, the Beneficent, the Merciful.",
-    "bs": "U ime Allaha, Milostivog, Samilosnog!",
     "de": "Im Namen Allahs, des Allerbarmers, des Barmherzigen.",
     "tr": "Rahmân ve Rahîm olan Allah'ın adıyla.",
     "sq": "Me emrin e Allahut, të Gjithëmëshirshmit, Mëshirëplotit!",
@@ -77,14 +76,54 @@ def yt_time(t):
     return f"{h}:{m:02d}:{s:02d}" if h else f"{m}:{s:02d}"
 
 
-def render(n, reciter, own_audio=None, test=False, local_text=None, keep_frames=False):
+def split_by_silence(path, weights):
+    """
+    Za snimak cijele sure: nađe pauze između ajeta (ffmpeg silencedetect) i vrati trajanje
+    svakog segmenta. Uzima onoliko najdužih pauza koliko treba granica; ako ih nema dovoljno,
+    dijeli proporcionalno dužini arapskog teksta.
+    """
+    total = duration(path)
+    k = len(weights) - 1
+    if k <= 0:
+        return [total]
+    gaps = []
+    for noise, dmin in (("-35dB", 0.30), ("-30dB", 0.20), ("-25dB", 0.15)):
+        err = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(path), "-af", f"silencedetect=noise={noise}:d={dmin}",
+                              "-f", "null", "-"], capture_output=True, text=True).stderr
+        starts, gaps = None, []
+        for line in err.splitlines():
+            if "silence_start:" in line:
+                starts = float(line.split("silence_start:")[1].split()[0])
+            elif "silence_end:" in line and starts is not None:
+                end = float(line.split("silence_end:")[1].split()[0])
+                if 0.5 < starts and end < total - 0.5:
+                    gaps.append(((starts + end) / 2, end - starts))
+                starts = None
+        if len(gaps) >= k:
+            break
+    if len(gaps) >= k:
+        cuts = sorted(t for t, _ in sorted(gaps, key=lambda g: -g[1])[:k])
+    else:
+        print(f"  upozorenje: našao {len(gaps)} pauza, trebalo {k} – dijelim proporcionalno tekstu")
+        tw = sum(weights)
+        acc, cuts = 0.0, []
+        for w in weights[:-1]:
+            acc += w
+            cuts.append(total * acc / tw)
+    bounds = [0.0] + cuts + [total]
+    return [bounds[i + 1] - bounds[i] for i in range(len(weights))]
+
+
+def render(n, reciter, own_audio=None, test=False, local_text=None, keep_frames=False, surah_audio=None):
     S = load_surahs()
     s = S[n - 1]
     compose.BRAND = CFG["channel_name"]
     out = ROOT / "output" / "videos" / f"{n:03d}_{s['transliteration'].replace(' ', '_').replace(chr(39), '')}"
     frames = out / "frames"
     frames.mkdir(parents=True, exist_ok=True)
-    reciter_name = RECITERS[reciter][0] if not own_audio else CFG.get("own_reciter_name", "—")
+    reciter_name = RECITERS[reciter][0] if not (own_audio or surah_audio) else CFG.get("own_reciter_name", "—")
+    if surah_audio and Path(surah_audio).is_dir():
+        surah_audio = Path(surah_audio) / f"{n:03d}.mp3"
 
     arabic = fetch(n, "quran-uthmani", local_text)
     disp_eds = CFG["display_translations"]
@@ -94,7 +133,7 @@ def render(n, reciter, own_audio=None, test=False, local_text=None, keep_frames=
     print(f"[{n}] grafika...", flush=True)
     hero = render_hero(s, no_animals=CFG.get("no_animals", False))
     bg = video_background(hero)
-    title = render_title_card(s, hero, reciter_name, CFG.get("title_card_language", "bs"))
+    title = render_title_card(s, hero, reciter_name, CFG.get("title_card_language", "en"))
     title_path = frames / "0000_title.jpg"
     title.save(title_path, quality=93)
 
@@ -113,7 +152,10 @@ def render(n, reciter, own_audio=None, test=False, local_text=None, keep_frames=
     if has_bism:
         p = save_frames(ayah_frames(s, bg, "", BISMILLAH_AR,
                         [(LANG_LABEL[e.split(".")[0]], BISMILLAH_TR.get(e.split(".")[0], "")) for e in disp_eds]), "0001_bism")
-        a = get_audio(reciter, 1, 1, own_audio, test) if not own_audio else Path(own_audio) / "bismillah.mp3"
+        if surah_audio:
+            a = "SURAH"
+        else:
+            a = get_audio(reciter, 1, 1, own_audio, test) if not own_audio else Path(own_audio) / "bismillah.mp3"
         segs.append((p, a, None, {e.split(".")[0]: BISMILLAH_TR.get(e.split(".")[0], "") for e in sub_eds}, "Bismillah"))
 
     print(f"[{n}] {s['ayahs']} ajeta: kadrovi i audio...", flush=True)
@@ -121,7 +163,7 @@ def render(n, reciter, own_audio=None, test=False, local_text=None, keep_frames=
         ay = i + 1
         disp = [(LANG_LABEL[e.split(".")[0]], tr[e][i]) for e in disp_eds]
         p = save_frames(ayah_frames(s, bg, ay, arabic[i], disp), f"{ay + 1:04d}_ayah")
-        a = get_audio(reciter, n, ay, own_audio, test)
+        a = "SURAH" if surah_audio else get_audio(reciter, n, ay, own_audio, test)
         segs.append((p, a, None, {e.split(".")[0]: tr[e][i] for e in sub_eds}, f"Ayah {ay}"))
 
     # trajanja + spajanje audija
@@ -135,11 +177,19 @@ def render(n, reciter, own_audio=None, test=False, local_text=None, keep_frames=
         "-b:a", "128k", str(title_sil)])
     t = 0.0
     timeline = []
+    if surah_audio:
+        weights = [sum(len(v) for v in sg[3].values()) or 1 for sg in segs[1:]]
+        ar_w = ([len(BISMILLAH_AR)] if has_bism else []) + [len(x) for x in arabic]
+        surah_durs = iter(split_by_silence(surah_audio, ar_w if len(ar_w) == len(segs) - 1 else weights))
     with open(concat_audio, "w") as fa, open(concat_img, "w") as fi:
         for imgs, audio, dur, texts, label in segs:
             if audio is None:
                 fa.write(f"file '{title_sil}'\n")
                 d = dur
+            elif audio == "SURAH":
+                if label == segs[1][4]:
+                    fa.write(f"file '{Path(surah_audio).resolve()}'\n")
+                d = next(surah_durs)
             else:
                 d = duration(audio) + gap
                 fa.write(f"file '{Path(audio).resolve()}'\nfile '{silence}'\n")
@@ -178,8 +228,8 @@ def render(n, reciter, own_audio=None, test=False, local_text=None, keep_frames=
                 chapters.append((a0, label.replace("Ayah", "Ajet / Ayah")))
     (out / "chapters.txt").write_text("\n".join(f"{yt_time(a)} {l}" for a, l in chapters), encoding="utf-8")
     hero.save(out / "hero.jpg", quality=92)
-    for lang in ("en", "bs"):
-        compose.render_thumbnail(s, hero, lang).save(out / f"thumbnail_{lang}.jpg", quality=92)
+    for lang in ("en",):
+        compose.render_thumbnail(s, hero, lang).save(out / "thumbnail.jpg", quality=92)
     json.dump(dict(surah=n, reciter=reciter, duration=t, file=str(video)), open(out / "render.json", "w"))
     if not keep_frames:
         shutil.rmtree(frames)
@@ -192,13 +242,15 @@ def main():
     ap.add_argument("surahs", nargs="+")
     ap.add_argument("--reciter", default=CFG["reciter"], choices=list(RECITERS))
     ap.add_argument("--own-audio", help="folder s vlastitim snimcima SSSAAA.mp3 (+ bismillah.mp3)")
+    ap.add_argument("--surah-audio", help="jedan mp3 za cijelu suru, ili folder s fajlovima 001.mp3 ... 114.mp3 "
+                    "(npr. CC0 / javno dobro snimci); tekst se sinhronizuje po pauzama")
     ap.add_argument("--test-audio", action="store_true", help="offline test s tihim tonom umjesto učenja")
     ap.add_argument("--local-text", help="offline: putanja do quran-json/dist")
     ap.add_argument("--keep-frames", action="store_true")
     a = ap.parse_args()
     nums = list(range(1, 115)) if a.surahs == ["all"] else [int(x) for x in a.surahs]
     for n in nums:
-        render(n, a.reciter, a.own_audio, a.test_audio, a.local_text, a.keep_frames)
+        render(n, a.reciter, a.own_audio, a.test_audio, a.local_text, a.keep_frames, a.surah_audio)
 
 
 if __name__ == "__main__":

@@ -1,24 +1,13 @@
 # Strategija kanala: jezik, učači, plan objave
 
-## Jezik: šta je najpovoljnije za vas
+## Jezik: engleski
 
-**Preporuka: glavni naslov i opis na engleskom, bosanski kao lokalizacija i drugi prijevod na ekranu.**
-
-Zašto:
-- **Publika:** pretraga „Surah Al-Kahf“ na engleskom je višestruko veća od bilo kojeg
-  balkanskog jezika. Englesku pretragu koriste muslimani iz cijelog svijeta, uključujući
-  arapski govorno područje, Južnu Aziju i dijasporu.
-- **Zarada:** reklame za gledaoce iz SAD-a, UK-a, Njemačke, Skandinavije i zemalja Zaljeva
-  plaćaju znatno više (CPM) od reklama za gledaoce s Balkana.
-- **Vaša prednost:** malo je kvalitetnih kanala s **bosanskim** prijevodom. Ta niša (BiH,
-  Sandžak, Kosovo, dijaspora u DE/AT/CH/SE/US) vam daje lojalnu publiku od prvog dana.
-- **YouTube lokalizacija:** skripta za svaki video upisuje naslov i opis na **bosanskom,
-  njemačkom, turskom i arapskom**. Gledalac automatski vidi naslov na jeziku svog uređaja,
-  pa dobijate više tržišta bez više kanala.
-- **Titlovi (CC)** na 5 jezika: YouTube ih indeksira, a to pomaže pretrazi.
-
-Na ekranu: **arapski + engleski (Pickthall) + bosanski (Korkut, uz dozvolu)**.
-Titlovi: EN, BS, DE, TR, SQ.
+Sve je na **engleskom**: naslov, opis, prijevod na ekranu (Pickthall) i titlovi.
+- Najveća publika: pretraga „Surah Al-Kahf“ dolazi iz cijelog svijeta.
+- Najviša zarada od reklama (gledaoci iz SAD-a, UK-a, Njemačke, zemalja Zaljeva).
+- Pickthall je javno dobro, pa prijevod nikad ne blokira monetizaciju.
+- Skripta dodaje i **naslove na njemačkom, turskom i arapskom**: YouTube ih sam pokazuje
+  gledaocima čiji je uređaj na tom jeziku. To su vaši tekstovi, pa nema problema s pravima.
 
 ## Učači
 
@@ -30,8 +19,8 @@ U `src/reciters.py` ih je 20, sa nazivima foldera na everyayah.com. Za izbor:
   (mujawwad), Yasser ad-Dossari, Nasser al-Qatami, Muhammad Ayyub, Ali Jaber, Hani ar-Rifai,
   Muhammad Jibreel.
 
-Pravni uslovi za audio su u `PRAVA_I_PRAVILA.md`, tačka 2. Za monetizaciju je najbolji
-**vlastiti hafiz**: jedinstven glas i nema Content ID problema.
+Ovi poznati učači su za nemonetizovanu upotrebu. Za monetizaciju koristite CC0 snimke ili
+vlastitog učača (`PRAVA_I_PRAVILA.md`, tačka 2).
 
 ## Plan objave
 
@@ -47,10 +36,10 @@ Pravni uslovi za audio su u `PRAVA_I_PRAVILA.md`, tačka 2. Za monetizaciju je n
 
 ## Plejliste (generiše `src/youtube_meta.py` → `playlists.json`)
 
-1. Complete Qur'an – svih 114 sura
-2. Džuz Amme (78–114), kratke sure za učenje napamet
-3. Petak – El-Kehf
-4. Sure za noć – Mulk, Sedžda, Vakia, Ja-Sin
-5. Zaštita – Fatiha, Bekare (Ajetul-kursija), Ihlas, Felek, Nas
-6. Kazivanja o vjerovjesnicima
-7. Najemotivnija učenja (ista sura, različiti učači)
+1. Complete Qur'an – All 114 Surahs
+2. Juz 'Amma (78–114) – kratke sure za učenje napamet
+3. Friday – Surah Al-Kahf
+4. Night Surahs – Al-Mulk, As-Sajda, Al-Waqi'a, Ya-Sin
+5. Protection – Al-Fatiha, Al-Baqara (Ayat al-Kursi), Al-Ikhlas, Al-Falaq, An-Nas
+6. Stories of the Prophets
+7. Most Emotional Recitations (ista sura, različiti učači)

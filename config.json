@@ -1,14 +1,14 @@
 {
   "channel_name": "Nur Qur'an",
   "reciter": "alafasy",
-  "display_translations": ["en.pickthall", "bs.korkut"],
-  "subtitle_translations": ["en.pickthall", "bs.korkut", "de.bubenheim", "tr.diyanet", "sq.ahmeti"],
-  "title_card_language": "bs",
+  "display_translations": ["en.pickthall"],
+  "subtitle_translations": ["en.pickthall"],
+  "title_card_language": "en",
   "title_card_seconds": 5,
   "gap_between_ayahs": 0.35,
   "monetized": false,
   "no_animals": false,
-  "permissions": {"bs.korkut": "", "recitation": ""},
+  "permissions": {"recitation": ""},
   "own_reciter_name": "",
-  "_napomena": "Za monetizaciju: display_translations ostavite samo en.pickthall dok ne dobijete pisanu dozvolu za bs.korkut, a reciter mora biti učač čiju ste dozvolu dobili (ili vlastiti snimak). Vidi docs/PRAVA_I_PRAVILA.md"
+  "_napomena": "Tekst (arapski + Pickthall) je slobodan za monetizaciju. Audio: koristite --own-audio s CC0/javno-dobro snimcima ili snimcima za koje imate dozvolu. Vidi docs/PRAVA_I_PRAVILA.md"
 }

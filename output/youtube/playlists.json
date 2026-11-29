@@ -1,7 +1,6 @@
 [
  {
-  "title": "Complete Qur'an – All 114 Surahs | Mishary Rashid Alafasy | English & Bosnian Translation",
-  "title_bs": "Cijeli Kur'an – svih 114 sura | Mishary Rashid Alafasy | prijevod na bosanski",
+  "title": "Complete Qur'an – All 114 Surahs | Mishary Rashid Alafasy | English Translation",
   "surahs": [
    1,
    2,
@@ -121,7 +120,6 @@
  },
  {
   "title": "Juz 'Amma (Surah 78–114) | Short Surahs for Memorization",
-  "title_bs": "Džuz Amme (78–114) | kratke sure za učenje napamet",
   "surahs": [
    78,
    79,
@@ -164,14 +162,12 @@
  },
  {
   "title": "Friday – Surah Al-Kahf",
-  "title_bs": "Petak – Sura El-Kehf",
   "surahs": [
    18
   ]
  },
  {
   "title": "Night Surahs – Al-Mulk, As-Sajda, Al-Waqi'a, Ya-Sin",
-  "title_bs": "Sure za noć – El-Mulk, Es-Sedžda, El-Vakia, Ja-Sin",
   "surahs": [
    67,
    32,
@@ -181,7 +177,6 @@
  },
  {
   "title": "Protection – Al-Fatiha, Ayat al-Kursi (Al-Baqara), Al-Ikhlas, Al-Falaq, An-Nas",
-  "title_bs": "Zaštita – Fatiha, Bekare, Ihlas, Felek, Nas",
   "surahs": [
    1,
    2,
@@ -192,7 +187,6 @@
  },
  {
   "title": "Stories of the Prophets in the Qur'an",
-  "title_bs": "Kazivanja o vjerovjesnicima u Kur'anu",
   "surahs": [
    10,
    11,
@@ -210,7 +204,6 @@
  },
  {
   "title": "Most Emotional Qur'an Recitations",
-  "title_bs": "Najemotivnija učenja Kur'ana",
   "surahs": [],
   "note": "ista sura s različitim učačima (minshawi_m, abdulbasit_m, dossari, qatami...) – vidi reciters.MOST_EMOTIONAL"
  }

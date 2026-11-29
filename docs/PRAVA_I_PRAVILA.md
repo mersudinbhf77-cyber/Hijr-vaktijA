@@ -13,13 +13,10 @@
 | Engleski prijevod **Pickthall** (1930) | Da | Da. Javno dobro |
 | Engleski prijevod **Yusuf Ali**, original iz 1934. | Da | Uglavnom da (autor je umro 1953). Revidirana izdanja (Amana, King Fahd) **nisu** slobodna |
 | Engleski **Sahih International** | Uz navođenje izvora | **Ne** bez pisane dozvole (© Dar Abul-Qasim) |
-| Bosanski **Besim Korkut** | Uz navođenje izvora, nekomercijalno | **Ne** bez pisane dozvole. Korkut je umro 1975, pa je prijevod zaštićen do kraja 2045. |
-| Bosanski **Mlivo, Karić, Mehanović** | Nekomercijalno, uz dozvolu | **Ne** bez pisane dozvole |
-| Turski Diyanet, njemački Bubenheim i drugi | Nekomercijalno | **Ne** bez pisane dozvole |
 | **Učenje učača** (Alafasy, Minshawi, Abdul Basit…) | Rizično | **Ne** bez pisane dozvole |
 
-**Zaključak:** jedini element koji vam stvarno blokira monetizaciju je **audio**, a nakon
-njega **bosanski prijevod**. Sve ostalo u ovom projektu je već „čisto“.
+**Zaključak:** projekat koristi samo arapski tekst, Pickthallov engleski prijevod i vlastite
+ilustracije, pa je sve osim **audija** već „čisto“ za monetizaciju.
 
 ## 2. Audio (učenje): najveći rizik
 
@@ -32,27 +29,44 @@ njega **bosanski prijevod**. Sve ostalo u ovom projektu je već „čisto“.
 - Kanal koji je pun tuđeg audija YouTube često odbije za YPP zbog **reused content** pravila
   (vidi tačku 4).
 
-**Tri legalna puta, od najboljeg:**
+### Besplatan audio bez ugovora (CC0 / javno dobro)
 
-1. **Angažujte hafiza** (lokalnog ili preko interneta) i potpišite kratak ugovor kojim vam
-   prenosi pravo na komercijalnu upotrebu snimka. Vaš kanal tada ima **jedinstven glas**, što
-   je i za algoritam i za monetizaciju najbolje. Snimke spremite kao `001001.mp3`, `001002.mp3`
-   itd. i pokrenite `python -m src.render_video 1 --own-audio folder/`.
-2. **Tražite pisanu dozvolu** od učača ili njegovog zvaničnog kanala. Neki to odobravaju uz
-   uslov da navedete ime i ne mijenjate snimak. Dozvolu (e-mail ili PDF) sačuvajte i upišite je
-   u `config.json` → `permissions.recitation`. Ta rečenica se onda automatski pojavljuje u opisu.
-3. **Bez monetizacije, kao sadaka-džarija:** možete koristiti poznate učače uz navođenje
-   imena. Ako stigne Content ID claim, ne osporavajte ga: video ostaje online, a prihod ide
-   nosiocu prava.
+Postoje snimci koje su autori sami dali u **javno dobro (CC0)** ili su označeni kao *Public
+Domain*. CC0 znači: smijete ih koristiti i monetizovati bez dozvole, plaćanja i ugovora.
+Tragovi koje vrijedi provjeriti:
 
-## 3. Prijevodi
+| Izvor | Šta je | Na šta paziti |
+|---|---|---|
+| **Copyright Free Sadaqah** (copyright-free-sadaqah.github.io) | Vlastiti snimci objavljeni pod CC0 1.0; prema njihovom opisu dozvoljeni i u monetizovanim YouTube videima | Provjerite koliko sura imaju i ko uči |
+| **Wikimedia Commons** (pretraga „Recitation of the Holy Qur'an“) | Pojedinačne sure pod CC0 ili CC BY-SA 4.0 | CC BY-SA traži navođenje autora u opisu; obično samo kraće sure |
+| **Internet Archive** (npr. kolekcija „Quran-MP3-Ghamdi“, označena Public Domain) | Kompletne zbirke | Oznaku je stavio onaj ko je **uploadovao**, ne nužno učač. Za poznate učače (Ghamdi) to je rizično |
 
-- Za monetizovan kanal od prvog dana: ekran **arapski + Pickthall (EN)**.
-- **Bosanski Korkut:** pišite izdavaču ili nasljednicima (izdanja su objavljivali Orijentalni
-  institut, El-Kalem i drugi; provjerite impresum izdanja koje koristite) i tražite dozvolu za
-  prikaz prijevoda u YouTube videima s monetizacijom. Dok dozvolu ne dobijete:
-  `"display_translations": ["en.pickthall"]` i bosanski samo u titlovima, za nemonetizovane videe.
-- Ne pravite vlastiti prijevod Kur'ana bez stručne (teološke) provjere.
+Pravilo: CC0 ili Public Domain oznaka vrijedi samo ako ju je stavio **onaj ko je snimio**.
+Ako je neko uploadovao tuđi snimak poznatog učača i označio ga kao „public domain“, to ne
+vrijedi i Content ID može reagovati. Za svaki izvor sačuvajte screenshot stranice s licencom.
+
+Takvi izvori obično nude **jedan fajl za cijelu suru**. Projekat to podržava:
+`python -m src.render_video 18 --surah-audio folder/` (fajlovi `001.mp3` … `114.mp3`). Tekst
+se sam sinhronizuje po pauzama između ajeta.
+
+### Ostali legalni putevi
+
+1. **Volonter ili student hifza** koji vam u e-mailu napiše: „Dajem pravo da ovaj snimak
+   koristite na YouTubeu, uključujući monetizaciju.“ Nije potreban ugovor, dovoljna je ta
+   pisana izjava. Rezultat je vlastiti, jedinstven glas.
+2. **Pisana dozvola poznatog učača** ili njegovog zvaničnog kanala. Upišite je u
+   `config.json` → `permissions.recitation`.
+3. **Bez monetizacije, kao sadaka-džarija:** poznati učači uz navođenje imena. Ako stigne
+   Content ID claim, ne osporavajte ga.
+
+**Ne preporučujem AI („sintetičko“) učenje Kur'ana.** Većina učenjaka to smatra
+neprihvatljivim, publika to oštro odbija, a YouTube traži oznaku sintetičkog sadržaja.
+
+## 3. Prijevod
+
+Na ekranu i u titlovima je samo **Pickthall (1930)**, koji je javno dobro. Ne koristite
+Sahih International ni druge moderne prijevode bez dozvole. Ne pravite vlastiti prijevod
+Kur'ana bez teološke provjere.
 
 ## 4. Pravila YouTubea koja vas direktno pogađaju
 
@@ -91,9 +105,9 @@ njega **bosanski prijevod**. Sve ostalo u ovom projektu je već „čisto“.
 
 ## 6. Kontrolna lista prije monetizacije
 
-- [ ] Audio: vlastiti hafiz s ugovorom **ili** pisana dozvola učača (sačuvana)
-- [ ] Prijevod na ekranu: Pickthall **ili** pisana dozvola za Korkuta (sačuvana)
-- [ ] `config.json` → `permissions` popunjen (to se automatski upisuje u opis)
+- [ ] Audio: CC0 / javno dobro od samog autora snimka (screenshot licence sačuvan), **ili**
+      pisana izjava ili dozvola učača
+- [ ] `config.json` → `permissions.recitation` popunjen (automatski se upisuje u opis)
 - [ ] Svaki video ima vlastiti uvod, opis i thumbnail (generisano)
 - [ ] Made for kids = Ne, kategorija Education
 - [ ] Mid-roll reklame samo na granicama poglavlja

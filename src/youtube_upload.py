@@ -54,10 +54,9 @@ def ensure_playlist(yt, st, pl):
     if pl["title"] in st["playlists"]:
         return st["playlists"][pl["title"]]
     body = dict(snippet=dict(title=pl["title"][:150], defaultLanguage="en",
-                             description="Holy Qur'an – Arabic recitation with English and Bosnian translation."),
-                status=dict(privacyStatus="public"),
-                localizations={"bs": dict(title=pl["title_bs"][:150], description="Kur'an – učenje s prijevodom na bosanski.")})
-    r = yt.playlists().insert(part="snippet,status,localizations", body=body).execute()
+                             description="Holy Qur'an – Arabic recitation with English translation."),
+                status=dict(privacyStatus="public"))
+    r = yt.playlists().insert(part="snippet,status", body=body).execute()
     st["playlists"][pl["title"]] = r["id"]
     save_state(st)
     return r["id"]
@@ -82,7 +81,7 @@ def upload(yt, n, privacy, publish_at=None):
             print(f"  {int(prog.progress() * 100)}%", end="\r", flush=True)
     vid = resp["id"]
     print(f"  video id: {vid}")
-    yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(str(vdir / "thumbnail_en.jpg"))).execute()
+    yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(str(vdir / "thumbnail.jpg"))).execute()
     names = {"en": "English", "bs": "Bosanski", "de": "Deutsch", "tr": "Türkçe", "sq": "Shqip"}
     for srt in sorted(vdir.glob("subs_*.srt")):
         lang = srt.stem.split("_")[1]

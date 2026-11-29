@@ -115,13 +115,13 @@ def render_thumbnail(s, hero, lang="en"):
     _shadow_text(img, (64, 420), title, font("display", 96), (255, 255, 255, 255), anchor="lm")
     sub = s["meaning_en"] if lang == "en" else s["meaning_bs"]
     _shadow_text(img, (66, 505), sub.upper(), font("sans_semi", 40), (*acc, 255), anchor="lm", shadow=6)
-    d.rounded_rectangle([64, 590, 64 + 300, 646], radius=28, fill=(*acc, 235))
-    d.text((64 + 150, 618), "AR · EN · BS", font=font("sans_bold", 26), fill=(10, 10, 14), anchor="mm")
+    d.rounded_rectangle([64, 590, 64 + 340, 646], radius=28, fill=(*acc, 235))
+    d.text((64 + 170, 618), "ARABIC · ENGLISH", font=font("sans_bold", 26), fill=(10, 10, 14), anchor="mm")
     return img.convert("RGB")
 
 
 # ---------------------------------------------------------------- uvodni kadar
-def render_title_card(s, hero, reciter_name, lang="bs"):
+def render_title_card(s, hero, reciter_name, lang="en"):
     W, H = hero.size
     img = _darken(hero, 0.35).convert("RGBA")
     over = Image.new("RGBA", (W, H), (0, 0, 0, 0))
@@ -238,7 +238,7 @@ def _draw_ayah(s, bg, label, lay):
     img = bg.convert("RGBA")
     acc = _accent(s)
     d = ImageDraw.Draw(img)
-    d.text((60, 52), f"{s['number']}. {s['name_bs']}", font=font("sans_semi", 28), fill=(*acc, 230), anchor="lm")
+    d.text((60, 52), f"{s['number']}. {s['transliteration']}", font=font("sans_semi", 28), fill=(*acc, 230), anchor="lm")
     d.text((W - 60, 52), s["name_ar"], font=font("ar_title", 40), fill=(*acc, 230), anchor="rm", direction="rtl")
     d.text((W - 60, H - 48), BRAND, font=font("sans_semi", 24), fill=(255, 255, 255, 110), anchor="rm")
     block = lh * len(lines)

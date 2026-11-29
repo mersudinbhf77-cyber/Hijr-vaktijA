@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Generiše grafike za sure: hero (1920x1080), thumbnail EN i BS (1280x720).
+Generiše grafike za sure: hero (1920x1080), thumbnail (1280x720, engleski).
 
     python -m src.render_art                 # sve 114 sure
     python -m src.render_art 18 2 105        # samo odabrane
@@ -31,9 +31,9 @@ def main():
         s = S[n - 1]
         hero = render_hero(s, ss=1 if a.preview else 2, no_animals=a.no_animals)
         hero.save(out / f"{n:03d}_hero.jpg", quality=92)
-        for lang in ("en", "bs"):
+        for lang in ("en",):
             t = render_thumbnail(s, hero, lang)
-            t.save(out / f"{n:03d}_thumb_{lang}.jpg", quality=92)
+            t.save(out / f"{n:03d}_thumb.jpg", quality=88)
             if lang == "en":
                 thumbs.append(t)
         print(f"{n:3d} {s['transliteration']:<16} scena={s['scene']}", flush=True)
