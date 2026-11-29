@@ -49,7 +49,7 @@ YouTube Studio → **Customization**:
 - **Basic info** → *Description* (kopirajte):
 
 ```
-Nur Qur'an brings you the complete Holy Qur'an, surah by surah, with the Arabic text and English
+Nur Quran Daily brings you the complete Holy Qur'an, surah by surah, with the Arabic text and English
 translation on screen, synchronised verse by verse with a beautiful recitation.
 
 🎙 Recitation: Sheikh Muhammad Ayyoub (may Allah have mercy on him)
