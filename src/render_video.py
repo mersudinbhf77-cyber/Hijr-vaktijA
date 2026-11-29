@@ -313,9 +313,11 @@ def render(n, preview=None, keep=False):
     fc.append(f"[{k}:v]format=rgba,fps={FPS}[ov]")
     fc.append(f"[{cur}][ov]overlay=0:0:eof_action=repeat,fade=t=in:st=0:d=1,"
               f"fade=t=out:st={total - 1.5:.3f}:d=1.5,format=yuv420p[v]")
-    fc.append(f"[{k + 1}:a]aresample=48000,highpass=f=70,equalizer=f=3200:t=q:w=1.2:g=2.5,"
+    # VAŽNO: adelay mora biti PRIJE loudnorm-a (loudnorm inače poništi kašnjenje i zvuk krene 6 s ranije)
+    fc.append(f"[{k + 1}:a]aresample=48000,afade=t=in:d=0.4,adelay={int(INTRO * 1000)}|{int(INTRO * 1000)},"
+              f"highpass=f=70,equalizer=f=3200:t=q:w=1.2:g=2.5,"
               f"acompressor=threshold=-21dB:ratio=2:attack=15:release=300,loudnorm=I=-15:TP=-1.5:LRA=11,"
-              f"afade=t=in:d=0.4,adelay={int(INTRO * 1000)}|{int(INTRO * 1000)},apad,atrim=0:{total:.3f}[a]")
+              f"aresample=48000,apad,atrim=0:{total:.3f}[a]")
     # bitrate: kvalitetno, ali da i Bekare stane ispod ~1.9 GB (limit za GitHub izdanje)
     vb = min(6000, int(1.85e9 * 8 / max(total, 1) / 1000) - 200)
     target = out / ("preview.mp4" if preview else "video.mp4")
