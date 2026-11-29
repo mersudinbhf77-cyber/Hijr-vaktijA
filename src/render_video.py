@@ -38,6 +38,8 @@ SOURCES = {k: json.loads((ROOT / "data" / "audio_sources" / f"{k}.json").read_te
            for k in ("ayyoub", "atcovi")}
 BISMILLAH_AR = "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ"
 BISMILLAH_EN = "In the name of Allah, the Beneficent, the Merciful."
+ISTIADHA_AR = "أَعُوذُ بِٱللَّهِ مِنَ ٱلشَّيْطَٰنِ ٱلرَّجِيمِ"
+ISTIADHA_EN = "I seek refuge in Allah from Satan, the outcast."
 FPS = 25
 INTRO = 6.0          # uvodni kadar (s)
 OUTRO = 16.0         # završni kadar (YouTube end screen: 5-20 s)
@@ -95,21 +97,48 @@ def build_timeline(s, audio):
     cache = ROOT / "data" / "cache" / "sync" / f"{src}_{n:03d}.json"
     override = ROOT / "data" / "sync_overrides" / f"{src}_{n:03d}.json"
     if override.exists():  # ručna ispravka granica: lista [početak, kraj] po segmentu
-        times = json.loads(override.read_text())
+        data = json.loads(override.read_text())
     elif cache.exists():
-        times = json.loads(cache.read_text())
+        data = json.loads(cache.read_text())
     else:
-        w = segment_weights(n, segs)
-        from . import sync
-        # s pravim trajanjima ajeta (referenca) slobodnije biramo pauze; bez reference oslanjamo se na pauze
-        has_ref = w != [text_weight(x["arabic"]) for x in segs]
-        sync.PARAMS.update(dict(lam_k=0.0, mu=0.0, beta=0.1) if has_ref else dict(lam_k=1.0, mu=0.3, beta=0.7))
-        times = align(audio, w)
+        data = choose_alignment(n, segs, audio)
         cache.parent.mkdir(parents=True, exist_ok=True)
-        cache.write_text(json.dumps(times))
+        cache.write_text(json.dumps(data))
+    if isinstance(data, dict):            # novi format: {"istiadha": bool, "times": [...]}
+        if data.get("istiadha"):
+            segs.insert(0, dict(kind="istiadha", ayah=0, arabic=ISTIADHA_AR, english=ISTIADHA_EN))
+        times = data["times"]
+    else:
+        times = data
     for x, (a, b) in zip(segs, times):
         x["start"], x["end"] = a, b
     return segs
+
+
+def choose_alignment(n, segs, audio):
+    """
+    Neki snimci počinju euzubillom (npr. Fatiha). Probamo oba slučaja i biramo onaj čija se
+    trajanja ajeta bolje slažu sa stvarnim trajanjima istog učača (referenca).
+    """
+    from . import sync
+    ref = ROOT / "data" / "timings_ref" / f"mp3quran_ayyub_{n:03d}.json"
+    rd = [e - b for a, b, e in json.loads(ref.read_text())] if ref.exists() else None
+    best = None
+    for ist in (False, True):
+        sv = ([dict(kind="istiadha", ayah=0, arabic=ISTIADHA_AR)] if ist else []) + segs
+        w = segment_weights(n, sv)
+        has_ref = w != [text_weight(x["arabic"]) for x in sv]
+        sync.PARAMS.update(dict(lam_k=0.0, mu=0.0, beta=0.1) if has_ref else dict(lam_k=1.0, mu=0.3, beta=0.7))
+        times = align(audio, w)
+        if rd:
+            ay = [t for x, t in zip(sv, times) if x["kind"] == "ayah"]
+            score = sum(0.8 < (b - a) / r < 1.25 for (a, b), r in zip(ay, rd)) / len(rd)
+        else:
+            score = 1.0 if ist == (n == 1) else 0.0
+        print(f"  [{n}] euzubilla={ist}: slaganje {score:.2f}", flush=True)
+        if best is None or score > best[0] + 0.02:
+            best = (score, ist, times)
+    return dict(istiadha=best[1], times=best[2])
 
 
 def segment_weights(n, segs):
@@ -119,7 +148,7 @@ def segment_weights(n, segs):
     """
     lw = [text_weight(x["arabic"]) for x in segs]
     ref = ROOT / "data" / "timings_ref" / f"mp3quran_ayyub_{n:03d}.json"
-    if CFG.get("audio_source", "ayyoub") != "ayyoub" or not ref.exists() or n == 1:
+    if CFG.get("audio_source", "ayyoub") != "ayyoub" or not ref.exists():
         return lw
     rd = {a: e - b for a, b, e in json.loads(ref.read_text())}
     ay = [(i, x) for i, x in enumerate(segs) if x["kind"] == "ayah"]
@@ -185,7 +214,7 @@ def build_overlays(s, segs, total_audio, work, reciter_line, credits, next_title
     title_overlay(s, reciter_line).save(p, compress_level=3)
     items.append([0.0, INTRO, p])
     for idx, x in enumerate(segs):
-        label = "" if x["kind"] == "bismillah" else x["ayah"]
+        label = "" if x["kind"] != "ayah" else x["ayah"]
         pages = ayah_overlays(s, label, x["arabic"], [("English", x["english"])], W, H)
         a = INTRO + (0.0 if idx == 0 else x["start"])
         b = INTRO + (total_audio if idx == len(segs) - 1 else x["end"])
