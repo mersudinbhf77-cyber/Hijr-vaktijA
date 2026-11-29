@@ -18,5 +18,6 @@
   },
   "own_reciter_name": "",
   "_napomena": "audio_source: 'ayyoub' (Sheikh Muhammad Ayyoub, KFGQPC – iz vašeg Drive ZIP-a) ili 'atcovi' (CC0/CC BY-SA, Wikimedia). Zasluge i zahvala se automatski upisuju u video i opis. Vidi docs/PLAN.md",
-  "x264_preset": "veryfast"
+  "x264_preset": "veryfast",
+  "bg_style": "nature"
 }

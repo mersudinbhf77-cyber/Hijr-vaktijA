@@ -334,7 +334,13 @@ def render(n, preview=None, keep=False):
     (out / "subs_en.srt").write_text("\n".join(lines), encoding="utf-8")
     chapters = chapters_for(s, segs)
     (out / "chapters.txt").write_text("".join(f"{yt_time(a)} {l}\n" for a, l in chapters), encoding="utf-8")
-    render_thumbnail(s, render_hero(s, no_animals=CFG.get("no_animals", False)), "en").save(out / "thumbnail.jpg", quality=92)
+    style = STYLE or CFG.get("bg_style", "")
+    if style:
+        from .art.styles import STYLES
+        thumb_bg = STYLES[style](seed=n * 13).resize((1920, 1080))
+    else:
+        thumb_bg = render_hero(s, no_animals=CFG.get("no_animals", False))
+    render_thumbnail(s, thumb_bg, "en").save(out / "thumbnail.jpg", quality=92)
     json.dump(dict(surah=n, duration=full_total, audio_source=src, shots=len(shots), intro=INTRO,
                    segments=[[round(x["start"], 2), round(x["end"], 2)] for x in segs]),
               open(out / "render.json", "w"))

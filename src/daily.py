@@ -28,12 +28,12 @@ def schedule():
     return {e["date"]: e for e in json.loads(SCHEDULE.read_text(encoding="utf-8"))}
 
 
-def make_day(day):
+def make_day(day, entry=None):
     sch = schedule()
-    if day not in sch:
+    if entry is None and day not in sch:
         print(f"{day}: nema objave u kalendaru")
         return None
-    e = sch[day]
+    e = entry or sch[day]
     S = load_surahs()
     s = S[e["surah"] - 1]
     out = ROOT / "output" / "day" / day

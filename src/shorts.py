@@ -97,7 +97,12 @@ def render_short(n, a, b, hook, max_len=None):
     # vertikalna pozadina iz glavne scene
     from .sections import sections_for
     sec = [x for x in sections_for(s) if x[0] <= a][-1]  # scena koja odgovara ovom dijelu sure
-    hero = render_hero(s, scene=sec[1], palette=sec[2], hires=True, no_animals=CFG.get("no_animals", False))
+    style = CFG.get("bg_style", "")
+    if style:
+        from .art.styles import STYLES
+        hero = STYLES[style](seed=n * 13)
+    else:
+        hero = render_hero(s, scene=sec[1], palette=sec[2], hires=True, no_animals=CFG.get("no_animals", False))
     W, H = hero.size
     cw = int(H * 9 / 16)
     vert = hero.crop(((W - cw) // 2, 0, (W + cw) // 2, H))
