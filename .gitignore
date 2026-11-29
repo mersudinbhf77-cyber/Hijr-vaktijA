@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+data/cache/
+output/videos/
+output/art/*_hero.jpg
+output/art/contact_sheet.jpg
+output/youtube/upload_state.json
+client_secret*.json
+token.json
+*.mp3
+*.mp4
+*.m4a
